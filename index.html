@@ -1,0 +1,469 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="Vasundhara brings modern technology and practical agricultural information together to support farmers across India.">
+  <title>Vasundhara — Smart Agriculture for a Better Tomorrow</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="frontend/css/theme.css">
+  <style>
+    :root {
+      color-scheme: light;
+      --green: #168b38;
+      --green-dark: #14632d;
+      --green-soft: #f0f9f1;
+      --text: #17202c;
+      --body: #59616c;
+      --muted: #78818b;
+      --border: #e2e8f0;
+      --white: #fff;
+      --surface: #f8faf8;
+      --shadow: 0 18px 60px rgba(23, 47, 30, .09);
+      --radius: 22px;
+      --content: 1160px;
+      font-family: "DM Sans", sans-serif;
+      scroll-behavior: smooth;
+      scroll-padding-top: 88px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; color: var(--text); background: var(--white); font-size: 16px; line-height: 1.65; }
+    body, button, a { font-family: "DM Sans", sans-serif; }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    button { color: inherit; }
+    svg { width: 1.15em; height: 1.15em; flex: 0 0 auto; }
+    .container { width: min(var(--content), calc(100% - 48px)); margin-inline: auto; }
+    .section { padding: 100px 0; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 9px; color: var(--green-dark); font-size: .83rem; font-weight: 700; letter-spacing: .025em; }
+    .eyebrow::before { width: 26px; height: 2px; background: var(--green); content: ""; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1, h2, h3 { font-family: Manrope, sans-serif; letter-spacing: -.04em; }
+    h2 { margin-bottom: 16px; font-size: clamp(2rem, 4vw, 3rem); line-height: 1.15; }
+    .section-heading { max-width: 620px; margin: 0 auto 44px; text-align: center; }
+    .section-heading .eyebrow { justify-content: center; }
+    .section-heading h2 { margin-top: 14px; }
+    .section-heading p { margin-bottom: 0; color: var(--body); }
+    .text-green { color: var(--green); }
+
+    .site-header { position: sticky; z-index: 20; top: 0; background: rgba(255, 255, 255, .94); border-bottom: 1px solid rgba(226, 232, 240, .82); backdrop-filter: blur(14px); }
+    .nav-wrap { display: flex; min-height: 78px; align-items: center; justify-content: space-between; gap: 26px; }
+    .brand { display: inline-flex; flex: 0 0 auto; align-items: center; color: var(--green-dark); }
+    .brand img { width: 210px; height: 54px; object-fit: contain; }
+    .brand-wordmark { font-family: Georgia, serif; font-size: 1.82rem; font-weight: 700; letter-spacing: -.065em; }
+    .nav-menu { display: flex; align-items: center; justify-content: flex-end; gap: clamp(14px, 2.2vw, 30px); }
+    .nav-menu a { color: #36414b; font-size: .9rem; font-weight: 600; transition: color .18s ease; }
+    .nav-menu a:hover, .nav-menu a:focus-visible { color: var(--green); }
+    .nav-actions { display: flex; flex: 0 0 auto; align-items: center; gap: 17px; }
+    .login-link { color: #36414b; font-size: .9rem; font-weight: 600; }
+    .menu-toggle { display: none; width: 46px; height: 46px; align-items: center; justify-content: center; border: 1px solid var(--border); border-radius: 14px; background: var(--white); cursor: pointer; }
+    .btn { display: inline-flex; min-height: 48px; align-items: center; justify-content: center; gap: 10px; padding: 0 20px; border: 1px solid transparent; border-radius: 999px; font-size: .94rem; font-weight: 700; transition: background .18s ease, color .18s ease, border-color .18s ease, transform .18s ease, box-shadow .18s ease; }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary { color: var(--white); background: var(--green); box-shadow: 0 8px 20px rgba(22, 139, 56, .18); }
+    .btn-primary:hover { background: var(--green-dark); box-shadow: 0 12px 26px rgba(22, 99, 45, .2); }
+    .btn-outline { color: var(--green-dark); background: var(--white); border-color: var(--border); }
+    .btn-outline:hover { border-color: #b6d8bd; background: var(--green-soft); }
+
+    .hero { position: relative; overflow: hidden; min-height: 660px; display: flex; align-items: center; isolation: isolate; background: #f6faf5; }
+    .hero::before { position: absolute; z-index: -2; inset: 0 0 0 38%; background: url("frontend/244da0aade04fe667828279d50e5f2f1.jpg") center 54% / cover no-repeat; content: ""; }
+    .hero::after { position: absolute; z-index: -1; inset: 0; background: linear-gradient(90deg, #f8fbf7 0%, rgba(248, 251, 247, .98) 32%, rgba(248, 251, 247, .76) 50%, rgba(248, 251, 247, .03) 78%); content: ""; }
+    .hero-content { width: 55%; padding: 86px 0 96px; }
+    .hero-label { display: inline-flex; align-items: center; gap: 9px; padding: 8px 14px; border: 1px solid #dceedd; border-radius: 999px; color: var(--green-dark); background: rgba(240, 249, 241, .92); font-size: .84rem; font-weight: 700; }
+    .hero-label svg { color: var(--green); }
+    .hero h1 { max-width: 680px; margin: 23px 0 18px; font-size: clamp(3rem, 6vw, 5.55rem); font-weight: 800; line-height: 1.04; }
+    .hero-copy { max-width: 540px; margin-bottom: 28px; color: var(--body); font-size: clamp(1.05rem, 1.5vw, 1.2rem); line-height: 1.7; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .hero-note { display: flex; align-items: center; gap: 10px; margin-top: 34px; color: #4d6253; font-size: .88rem; font-weight: 600; }
+    .hero-note span { display: inline-flex; width: 26px; height: 26px; align-items: center; justify-content: center; border-radius: 50%; color: var(--green-dark); background: #e3f2e4; }
+
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: clamp(42px, 8vw, 100px); }
+    .about-photo { position: relative; min-height: 440px; }
+    .about-photo img { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 28px; object-fit: cover; box-shadow: var(--shadow); }
+    .photo-caption { position: absolute; right: -18px; bottom: 25px; max-width: 240px; padding: 18px 20px; border: 1px solid rgba(255,255,255,.7); border-radius: 18px; background: rgba(255,255,255,.95); box-shadow: var(--shadow); }
+    .photo-caption strong { display: block; color: var(--green-dark); font-family: Manrope, sans-serif; font-size: 1.15rem; }
+    .photo-caption span { color: var(--body); font-size: .85rem; }
+    .about-copy h2 { margin: 15px 0; }
+    .about-copy p { margin-bottom: 25px; color: var(--body); }
+
+    .solutions { background: var(--surface); }
+    .solution-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+    .solution-card { display: flex; min-height: 260px; flex-direction: column; align-items: flex-start; padding: 26px 24px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--white); box-shadow: 0 8px 26px rgba(23, 47, 30, .035); transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease; }
+    .solution-card:hover { transform: translateY(-5px); border-color: #bedfc3; box-shadow: var(--shadow); }
+    .solution-icon { display: inline-flex; width: 54px; height: 54px; align-items: center; justify-content: center; border-radius: 17px; color: var(--green); background: var(--green-soft); }
+    .solution-card:nth-child(2) .solution-icon { color: #366cbb; background: #eef5ff; }
+    .solution-card:nth-child(3) .solution-icon { color: #b87516; background: #fff6e7; }
+    .solution-card:nth-child(4) .solution-icon { color: #c14f4b; background: #fff0ef; }
+    .solution-card h3 { margin: 20px 0 8px; font-size: 1.15rem; letter-spacing: -.025em; }
+    .solution-card p { flex: 1; margin-bottom: 18px; color: var(--body); font-size: .92rem; }
+    .text-link { display: inline-flex; align-items: center; gap: 8px; color: var(--green-dark); font-size: .9rem; font-weight: 700; }
+    .text-link svg { transition: transform .18s ease; }
+    .text-link:hover svg { transform: translateX(4px); }
+
+    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; }
+    .step { position: relative; padding: 8px 26px 8px 0; }
+    .step:not(:last-child)::after { position: absolute; top: 36px; right: 12px; width: 1px; height: calc(100% - 54px); background: var(--border); content: ""; }
+    .step-number { color: #b4d8b9; font-family: Manrope, sans-serif; font-size: 2.3rem; font-weight: 800; line-height: 1; }
+    .step-icon { display: inline-flex; width: 52px; height: 52px; align-items: center; justify-content: center; margin: 22px 0 15px; border-radius: 16px; color: var(--green-dark); background: var(--green-soft); }
+    .step h3 { margin-bottom: 8px; font-size: 1.2rem; }
+    .step p { max-width: 300px; margin-bottom: 0; color: var(--body); font-size: .94rem; }
+
+    .products { padding: 76px 0; background: #f8faf8; }
+    .product-panel { display: flex; min-height: 205px; align-items: center; justify-content: space-between; gap: 28px; padding: 34px 40px; border: 1px dashed #c9d9cb; border-radius: var(--radius); background: var(--white); }
+    .product-panel h3 { margin-bottom: 8px; font-size: 1.35rem; }
+    .product-panel p { max-width: 640px; margin-bottom: 0; color: var(--body); }
+
+    .scheme-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .scheme-card { display: flex; min-height: 245px; flex-direction: column; padding: 25px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--white); transition: box-shadow .2s ease, transform .2s ease; }
+    .scheme-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+    .scheme-top { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+    .scheme-icon { display: inline-flex; width: 44px; height: 44px; align-items: center; justify-content: center; border-radius: 14px; color: var(--green-dark); background: var(--green-soft); }
+    .scheme-card h3 { margin: 0; font-size: 1.05rem; letter-spacing: -.02em; }
+    .scheme-card p { flex: 1; margin-bottom: 18px; color: var(--body); font-size: .92rem; }
+
+    .cta { padding: 76px 0; }
+    .cta-panel { display: flex; align-items: center; justify-content: space-between; gap: 32px; padding: clamp(30px, 5vw, 56px); border: 1px solid #e0f0e2; border-radius: 30px; background: linear-gradient(120deg, #f0f9f1, #f8fcf7); }
+    .cta-panel h2 { margin-bottom: 10px; font-size: clamp(1.8rem, 3vw, 2.5rem); }
+    .cta-panel p { max-width: 590px; margin-bottom: 0; color: var(--body); }
+    .cta-panel .btn { flex: 0 0 auto; }
+
+    .site-footer { padding: 60px 0 24px; color: #dce8dd; background: #123d22; }
+    .footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 55px; padding-bottom: 45px; }
+    .footer-brand .brand { margin-bottom: 15px; color: var(--white); }
+    .footer-brand .brand-wordmark { font-size: 1.7rem; }
+    .footer-brand p { max-width: 360px; margin-bottom: 0; color: #c0d1c3; font-size: .92rem; }
+    .footer-group h3 { margin-bottom: 16px; color: var(--white); font-family: "DM Sans", sans-serif; font-size: .9rem; letter-spacing: 0; }
+    .footer-links { display: grid; justify-items: start; gap: 10px; }
+    .footer-links a { color: #c0d1c3; font-size: .91rem; }
+    .footer-links a:hover { color: var(--white); }
+    .copyright { padding-top: 20px; border-top: 1px solid rgba(255,255,255,.14); color: #afc4b3; font-size: .85rem; }
+
+    :focus-visible { outline: 3px solid #83c98f; outline-offset: 3px; }
+    @media (max-width: 1060px) {
+      .nav-wrap { gap: 15px; }
+      .brand img { width: 180px; }
+      .nav-menu { gap: 15px; }
+      .nav-menu a { font-size: .84rem; }
+      .nav-actions { gap: 12px; }
+      .solution-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 800px) {
+      .container { width: min(var(--content), calc(100% - 36px)); }
+      .section { padding: 76px 0; }
+      .nav-wrap { min-height: 70px; }
+      .brand-wordmark { font-size: 1.58rem; }
+      .brand img { width: 175px; height: 48px; }
+      .menu-toggle { display: inline-flex; }
+      .nav-menu { position: absolute; top: calc(100% + 1px); right: 0; left: 0; display: none; align-items: stretch; flex-direction: column; gap: 0; padding: 10px 18px 18px; border-bottom: 1px solid var(--border); background: var(--white); box-shadow: 0 16px 24px rgba(23, 47, 30, .08); }
+      .site-header.menu-open .nav-menu { display: flex; }
+      .nav-menu a { padding: 12px 10px; border-radius: 10px; font-size: .96rem; }
+      .nav-menu a:hover { background: var(--green-soft); }
+      .nav-actions { gap: 10px; }
+      .nav-actions .btn { display: none; }
+      .hero { min-height: initial; display: block; padding-top: 54px; background: #f7fbf6; }
+      .hero::before { z-index: 0; top: auto; left: 0; height: 340px; background-position: center 56%; }
+      .hero::after { z-index: 0; inset: 0; background: linear-gradient(180deg, #f7fbf6 0%, #f7fbf6 47%, rgba(247,251,246,.68) 65%, rgba(247,251,246,0) 88%); }
+      .hero-content { position: relative; z-index: 1; width: 100%; padding: 0 0 250px; }
+      .hero h1 { max-width: 610px; font-size: clamp(2.75rem, 9vw, 4.4rem); }
+      .about-grid { grid-template-columns: 1fr; gap: 45px; }
+      .about-photo { min-height: 390px; }
+      .photo-caption { right: 14px; }
+      .steps { gap: 18px; }
+      .step { padding-right: 14px; }
+      .step:not(:last-child)::after { right: 0; }
+      .scheme-grid { grid-template-columns: 1fr; }
+      .scheme-card { min-height: 0; }
+      .footer-grid { grid-template-columns: 1.2fr 1fr; gap: 35px; }
+      .footer-brand { grid-column: 1 / -1; }
+    }
+    @media (max-width: 560px) {
+      .container { width: calc(100% - 36px); }
+      .section { padding: 64px 0; }
+      .section-heading { margin-bottom: 32px; text-align: left; }
+      .section-heading .eyebrow { justify-content: flex-start; }
+      .section-heading h2 { font-size: 2rem; }
+      .brand-wordmark { font-size: 1.45rem; }
+      .brand img { width: 150px; height: 44px; }
+      .nav-actions { gap: 8px; }
+      .login-link { font-size: .84rem; }
+      .hero { padding-top: 44px; }
+      .hero-content { padding-bottom: 235px; }
+      .hero-label { font-size: .75rem; }
+      .hero h1 { margin-top: 19px; font-size: clamp(2.55rem, 12vw, 3.45rem); }
+      .hero-copy { font-size: 1rem; }
+      .hero-actions { align-items: stretch; flex-direction: column; }
+      .hero-actions .btn { width: 100%; }
+      .hero::before { height: 310px; background-position: 59% center; }
+      .hero::after { background: linear-gradient(180deg, #f7fbf6 0%, #f7fbf6 52%, rgba(247,251,246,.78) 68%, rgba(247,251,246,0) 92%); }
+      .hero-note { margin-top: 24px; font-size: .82rem; }
+      .about-photo { min-height: 300px; }
+      .photo-caption { right: 10px; bottom: 12px; max-width: 205px; padding: 14px; }
+      .solution-grid { grid-template-columns: 1fr; gap: 13px; }
+      .solution-card { min-height: 0; padding: 22px; }
+      .solution-card p { margin-bottom: 15px; }
+      .steps { grid-template-columns: 1fr; gap: 25px; }
+      .step { display: grid; grid-template-columns: 48px 52px 1fr; align-items: center; gap: 12px; padding: 0; }
+      .step:not(:last-child)::after { top: auto; right: auto; bottom: -17px; left: 24px; width: 1px; height: 15px; }
+      .step-number { font-size: 1.75rem; }
+      .step-icon { margin: 0; }
+      .step-copy h3 { margin: 0 0 4px; font-size: 1.05rem; }
+      .step-copy p { font-size: .86rem; line-height: 1.5; }
+      .product-panel { min-height: initial; align-items: flex-start; flex-direction: column; padding: 25px 22px; }
+      .product-panel .btn { width: 100%; }
+      .scheme-card { padding: 22px; }
+      .cta { padding: 50px 0; }
+      .cta-panel { align-items: stretch; flex-direction: column; padding: 28px 23px; }
+      .cta-panel .btn { width: 100%; }
+      .footer-grid { grid-template-columns: 1fr 1fr; gap: 28px 16px; }
+      .footer-brand { grid-column: 1 / -1; }
+      .site-footer { padding-top: 45px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header" id="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="#home" aria-label="Vasundhara home">
+        <span class="brand-wordmark">Vasundhara</span>
+      </a>
+      <nav class="nav-menu" id="primary-navigation" aria-label="Main navigation">
+        <a href="#home" data-i18n="rootNavHome">Home</a>
+        <a href="#about" data-i18n="rootNavAbout">About Us</a>
+        <a href="#solutions" data-i18n="rootNavServices">Services</a>
+        <a href="#products" data-i18n="rootNavProducts">Products</a>
+        <a href="#schemes" data-i18n="rootNavSchemes">Government Schemes</a>
+        <a href="#contact" data-i18n="rootNavContact">Contact</a>
+      </nav>
+      <div class="nav-actions">
+        <select id="languageSelect" aria-label="Select Language"><option value="en">🇬🇧 English</option><option value="mr">🇮🇳 मराठी</option><option value="hi">🇮🇳 हिंदी</option></select>
+        <div id="userArea"><button type="button" class="btn btn-secondary" onclick="openLoginModal()" data-i18n="btnLogin">👤 Login</button></div>
+        <a class="btn btn-primary" href="frontend/index.html" data-i18n="btnGetStarted">Get Started</a>
+        <button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-controls="primary-navigation" aria-expanded="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container">
+        <div class="hero-content">
+          <span class="hero-label">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 4c-8 0-13 3-13 9a5 5 0 0 0 5 5c6 0 8-7 8-14Z"/><path d="M4 21c2-5 6-8 11-11"/></svg>
+            Smart Farming <span aria-hidden="true">•</span> Sustainable Future
+          </span>
+          <h1 data-i18n-html="rootHeroTitleHtml">Smart Agriculture for a <span class="text-green">Better Tomorrow</span></h1>
+          <p class="hero-copy" data-i18n="rootHeroCopy">Empowering farmers with AI-powered crop insights, soil analysis and smarter farming solutions.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#solutions">Explore Solutions
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <a class="btn btn-outline" href="#about">Discover Vasundhara</a>
+          </div>
+          <div class="hero-note"><span aria-hidden="true">✓</span> <span data-i18n="rootHeroNote">Practical digital tools for everyday farming</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="container about-grid">
+        <div class="about-photo">
+          <img src="frontend/images/farmer-bg.jpg" alt="Green agricultural field in rural Maharashtra" loading="lazy">
+          <div class="photo-caption"><strong>Rooted in the field</strong><span>Technology with farmers at its heart.</span></div>
+        </div>
+        <div class="about-copy">
+          <span class="eyebrow">Shaping the Future of Agriculture</span>
+          <h2>Smarter Farming Starts Here</h2>
+          <p>Vasundhara brings modern technology to farmers, making agriculture more productive, profitable and sustainable.</p>
+          <a class="btn btn-primary" href="#solutions">Explore our solutions
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section solutions" id="solutions">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">Our Solutions</span>
+          <h2>Smart Solutions for Farmers</h2>
+          <p>Explore digital tools designed to support better farming decisions.</p>
+        </div>
+        <div class="solution-grid">
+          <article class="solution-card">
+            <span class="solution-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 21v-9m0 4c-5 0-8-3-8-8 5 0 8 3 8 8Zm0-4c0-5 3-8 8-8 0 5-3 8-8 8Z" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <h3>Soil Analysis</h3>
+            <p>Explore farm inputs and soil-related information in the farming dashboard.</p>
+            <a class="text-link" href="frontend/index.html#crop-recommendation-section">Explore dashboard <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          </article>
+          <article class="solution-card">
+            <span class="solution-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 3v18m0-15c-4 0-6 2-6 5 4 0 6-2 6-5Zm0 5c4 0 6 2 6 5-4 0-6-2-6-5Z" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <h3>Crop Prediction</h3>
+            <p>Use the existing crop recommendation tool to explore crop insights.</p>
+            <a class="text-link" href="frontend/index.html#crop-recommendation-section">Explore tool <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          </article>
+          <article class="solution-card">
+            <span class="solution-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 3v18M6 7c1.2-2 3.2-3 6-3 0 3-1 5-4 6m10 0c-1.2-2-3.2-3-6-3 0 3 1 5 4 6M7 20h10" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <h3>Fertilizer Recommendation</h3>
+            <p>A dedicated fertilizer recommendation tool is not currently available in the app.</p>
+            <span class="text-link" aria-label="Fertilizer recommendation tool is not available yet">Coming soon</span>
+          </article>
+          <article class="solution-card">
+            <span class="solution-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 21s8-4 8-11V5l-8-3-8 3v5c0 7 8 11 8 11Z"/><path d="m9 12 2 2 4-4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <h3>Plant Disease Detection</h3>
+            <p>Open the existing disease detection page to analyze crop leaf images.</p>
+            <a class="text-link" href="frontend/disease.html">Explore detection <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="how-it-works">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">How Vasundhara Works</span>
+          <h2>Simple steps. Smarter decisions.</h2>
+          <p>Bring useful agricultural information into your farming journey.</p>
+        </div>
+        <div class="steps">
+          <article class="step">
+            <span class="step-number">01</span>
+            <span class="step-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5M8 11h5.5M10.75 8.25v5.5" stroke-linecap="round"/></svg></span>
+            <div class="step-copy"><h3>Analyze</h3><p>Understand soil conditions and available farming data.</p></div>
+          </article>
+          <article class="step">
+            <span class="step-number">02</span>
+            <span class="step-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 3v18m0-15c-4 0-6 2-6 5 4 0 6-2 6-5Zm0 5c4 0 6 2 6 5-4 0-6-2-6-5Z" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <div class="step-copy"><h3>Discover</h3><p>Explore crop insights and relevant recommendations.</p></div>
+          </article>
+          <article class="step">
+            <span class="step-number">03</span>
+            <span class="step-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/><path d="m9 10 2 2 4-4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <div class="step-copy"><h3>Improve</h3><p>Use available agricultural information to make better farming decisions.</p></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="products" id="products">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">Featured Products</span>
+          <h2>Explore Agricultural Products</h2>
+          <p>Discover tools and agricultural information available through Vasundhara.</p>
+        </div>
+        <div class="product-panel">
+          <div>
+            <h3>Browse farm equipment</h3>
+            <p>Product listings and prices are not currently available on the site. Visit the existing equipment finder to explore its available information.</p>
+          </div>
+          <a class="btn btn-outline" href="frontend/equipment.html">Open equipment finder
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="schemes">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">Support & Information</span>
+          <h2>Government Schemes for Farmers</h2>
+          <p>Explore agricultural schemes and information that may help farmers understand available support.</p>
+        </div>
+        <div class="scheme-grid">
+          <article class="scheme-card">
+            <div class="scheme-top"><span class="scheme-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 20h18M5 20V9l7-5 7 5v11M9 20v-6h6v6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><h3>PM-KISAN</h3></div>
+            <p>Direct income support information for eligible farmer families, as listed in the existing agriculture dashboard.</p>
+            <a class="text-link" href="https://pmkisan.gov.in/" target="_blank" rel="noopener noreferrer">Visit official website <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          </article>
+          <article class="scheme-card">
+            <div class="scheme-top"><span class="scheme-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="M8 12h8m-4-4v8" stroke-linecap="round"/></svg></span><h3>Pradhan Mantri Fasal Bima Yojana</h3></div>
+            <p>Explore the crop insurance scheme information referenced in the existing dashboard.</p>
+            <a class="text-link" href="https://pmfby.gov.in/" target="_blank" rel="noopener noreferrer">Visit official website <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          </article>
+          <article class="scheme-card">
+            <div class="scheme-top"><span class="scheme-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 3v18m0-15c-4 0-6 2-6 5 4 0 6-2 6-5Zm0 5c4 0 6 2 6 5-4 0-6-2-6-5ZM5 21h14" stroke-linecap="round" stroke-linejoin="round"/></svg></span><h3>Namo Shetkari Maha Samman Nidhi</h3></div>
+            <p>Information about Maharashtra's farmer support scheme, listed in the existing agriculture dashboard.</p>
+            <a class="text-link" href="https://maharashtra.gov.in/" target="_blank" rel="noopener noreferrer">Visit Maharashtra government <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta" id="contact">
+      <div class="container">
+        <div class="cta-panel">
+          <div><h2>Grow Smarter with Vasundhara</h2><p>Discover digital farming tools and agricultural information in one place.</p></div>
+          <a class="btn btn-primary" href="frontend/index.html">Get Started
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="#home"><span class="brand-wordmark">Vasundhara</span></a>
+          <p>Bringing digital tools and agricultural information together to support farmers and a more sustainable future.</p>
+        </div>
+        <div class="footer-group">
+          <h3>Explore</h3>
+          <nav class="footer-links" aria-label="Footer navigation">
+            <a href="#home" data-i18n="rootNavHome">Home</a><a href="#about">About</a><a href="#solutions" data-i18n="rootNavServices">Services</a><a href="#products" data-i18n="rootNavProducts">Products</a><a href="#schemes" data-i18n="rootNavSchemes">Government Schemes</a>
+          </nav>
+        </div>
+        <div class="footer-group">
+          <h3>Farmer tools</h3>
+          <nav class="footer-links" aria-label="Farmer tools">
+            <a href="frontend/index.html">Agriculture dashboard</a><a href="frontend/disease.html">Disease detection</a><a href="frontend/equipment.html">Equipment finder</a><a href="frontend/market.html">Market information</a>
+          </nav>
+        </div>
+      </div>
+      <div class="copyright">© <span id="copyright-year">2026</span> Vasundhara. All rights reserved.</div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var header = document.getElementById("site-header");
+      var toggle = header.querySelector(".menu-toggle");
+      var navLinks = header.querySelectorAll(".nav-menu a");
+
+      function setMenuOpen(open) {
+        header.classList.toggle("menu-open", open);
+        toggle.setAttribute("aria-expanded", String(open));
+        toggle.setAttribute("aria-label", open ? "Close navigation menu" : "Open navigation menu");
+      }
+
+      toggle.addEventListener("click", function () {
+        setMenuOpen(toggle.getAttribute("aria-expanded") !== "true");
+      });
+      navLinks.forEach(function (link) {
+        link.addEventListener("click", function () { setMenuOpen(false); });
+      });
+      document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape") setMenuOpen(false);
+      });
+      document.addEventListener("click", function (event) {
+        if (!header.contains(event.target)) setMenuOpen(false);
+      });
+      document.getElementById("copyright-year").textContent = String(new Date().getFullYear());
+    }());
+  </script>
+  <script src="frontend/js/i18n.js"></script>
+  <script src="frontend/js/api.js"></script>
+  <script src="frontend/js/auth.js"></script>
+  <script src="frontend/js/agribot.js"></script>
+</body>
+</html>

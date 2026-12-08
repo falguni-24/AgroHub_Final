@@ -3,106 +3,226 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Agricultural Equipment Finder</title>
+    <title>Agricultural Equipment Finder — Agro-Hub</title>
     <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/theme.css">
     <style>
+        body {
+            background: #f8fffa;
+            color: #17202c;
+            margin: 0;
+            font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+        }
+        .container {
+            width: min(1180px, calc(100% - 28px));
+            margin: 0 auto;
+        }
         .tool-hero {
-            min-height: 430px;
+            min-height: 410px;
             display: flex;
             align-items: center;
             position: relative;
             overflow: hidden;
+            padding: 56px 0 84px;
             background:
-                linear-gradient(110deg, rgba(7,28,22,.88), rgba(19,91,58,.65), rgba(246,184,75,.16)),
-                url("A.jpg") center/cover;
-        }
-        .tool-hero::before {
-            content: "";
-            position: absolute;
-            inset: 0;
-            background:
-                radial-gradient(circle at 22% 22%, rgba(255,255,255,.2), transparent 18%),
-                repeating-linear-gradient(170deg, transparent 0 34px, rgba(255,255,255,.08) 35px 38px);
-            animation: fieldDrift 18s linear infinite;
+                linear-gradient(110deg, rgba(7,28,22,.90), rgba(19,91,58,.72), rgba(22,163,74,.28)),
+                url("images/farmer-bg.jpg") center/cover;
         }
         .tool-hero-content {
             position: relative;
             z-index: 1;
             color: white;
-            width: min(1180px, calc(100% - 32px));
+            width: min(1180px, calc(100% - 28px));
             margin: 0 auto;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .hero-badge {
+            display: inline-flex;
+            padding: 8px 14px;
+            border-radius: 999px;
+            background: rgba(255,255,255,.14);
+            border: 1px solid rgba(255,255,255,.22);
+            font-weight: 700;
+            font-size: 0.88rem;
+            margin-bottom: 14px;
         }
         .tool-hero h1 {
-            font-size: clamp(2.2rem, 6vw, 4.7rem);
-            line-height: 1.05;
+            font-size: clamp(2rem, 5vw, 3.6rem);
+            line-height: 1.08;
             max-width: 780px;
+            margin: 0 auto 12px;
+        }
+        .tool-hero p {
+            max-width: 720px;
+            color: rgba(255,255,255,.90);
+            line-height: 1.65;
+            margin: 0 auto;
         }
         .tool-search {
             display: grid;
-            grid-template-columns: 1fr 1fr auto;
+            grid-template-columns: 1.3fr 1fr auto;
             gap: 12px;
-            margin-top: 22px;
-            max-width: 850px;
+            margin: 24px auto 0;
+            width: 100%;
+            max-width: 860px;
         }
         .tool-search input,
         .tool-search select {
             width: 100%;
+            min-height: 46px;
+            padding: 12px 14px;
+            border-radius: 14px;
+            border: 1.5px solid rgba(255,255,255,.25);
+            background: #fff;
+            color: #17202c;
+            font-size: 0.95rem;
         }
-        .equipment-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 18px;
-            margin: 30px 0;
-        }
-        .equipment-card {
-            position: relative;
-            overflow: hidden;
-        }
-        .equipment-card::before {
-            content: "";
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(135deg, rgba(71,209,140,.14), transparent 45%, rgba(246,184,75,.12));
-            opacity: 0;
-            transition: opacity .25s ease;
-        }
-        .equipment-card:hover::before {
-            opacity: 1;
-        }
-        .equipment-card > * {
-            position: relative;
-            z-index: 1;
-        }
-        .price {
-            font-size: 1.7rem;
-            font-weight: 800;
-            color: var(--green);
-            margin: 10px 0;
-        }
-        .chips {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-            margin-top: 12px;
-        }
-        .chip {
-            padding: 6px 10px;
-            border-radius: 999px;
-            background: var(--green-soft);
-            color: var(--green-dark);
-            font-weight: 700;
-            font-size: .82rem;
+        .card {
+            background: #ffffff;
+            border: 1px solid #d1fae5;
+            border-radius: 20px;
+            padding: 22px;
+            box-shadow: 0 12px 30px rgba(21,128,61,.08);
         }
         .assistant-strip {
             display: flex;
             align-items: center;
             justify-content: space-between;
             gap: 14px;
-            margin-top: -34px;
+            margin-top: -42px;
             position: relative;
             z-index: 2;
+            flex-wrap: wrap;
         }
-        @media(max-width: 900px) {
+        .assistant-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+        .voice-command-result {
+            width: 100%;
+            padding: 10px 14px;
+            border-radius: 12px;
+            background: #f0fdf4;
+            border: 1px dashed #86efac;
+            color: #166534;
+            font-size: 0.9rem;
+        }
+        .equipment-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin: 28px 0;
+        }
+        .equipment-card {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 0;
+            overflow: hidden;
+            transition: transform 0.22s ease, box-shadow 0.22s ease;
+        }
+        .equipment-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 18px 36px rgba(21,128,61,.14);
+        }
+        .equip-media {
+            height: 150px;
+            background: linear-gradient(135deg, #ecfdf5, #dcfce7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            border-bottom: 1px solid #d1fae5;
+        }
+        .equip-media svg {
+            width: 78px;
+            height: 78px;
+        }
+        .equip-cat-badge {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background: #ffffff;
+            color: #15803d;
+            border: 1px solid #bbf7d0;
+            border-radius: 999px;
+            padding: 4px 10px;
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+        .equip-body {
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+        }
+        .equip-body h3 {
+            margin: 0 0 6px;
+            font-size: 1.18rem;
+            color: #14532d;
+        }
+        .equip-desc {
+            color: #52606d;
+            font-size: 0.9rem;
+            line-height: 1.5;
+            margin: 0 0 10px;
+        }
+        .price {
+            font-size: 1.38rem;
+            font-weight: 800;
+            color: #15803d;
+            margin: 4px 0 10px;
+        }
+        .equip-meta p {
+            margin: 4px 0;
+            font-size: 0.88rem;
+            color: #374151;
+        }
+        .chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin: 12px 0 16px;
+        }
+        .chip {
+            padding: 5px 10px;
+            border-radius: 999px;
+            background: #dcfce7;
+            color: #166534;
+            font-weight: 700;
+            font-size: .78rem;
+        }
+        .equip-actions {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: auto;
+        }
+        .history-item {
+            background: #f8fffa;
+            border: 1px solid #d1fae5;
+            border-radius: 14px;
+            padding: 12px 14px;
+            margin-top: 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+        .history-empty {
+            color: #64748b;
+            padding: 10px 0;
+        }
+        @media (max-width: 1024px) {
+            .equipment-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        @media (max-width: 720px) {
             .tool-search,
             .equipment-grid {
                 grid-template-columns: 1fr;
@@ -115,168 +235,303 @@
     </style>
 </head>
 <body>
-    <div class="navbar">
-        <div class="container">
-            <div class="logo">Maharashtra Agriculture</div>
-            <nav class="nav-menu">
-                <a href="index.html">Dashboard</a>
-                <a href="market.html">Market Prices</a>
-                <a href="disease.html">Disease Detection</a>
-                <a href="predictions.html">Predictions</a>
-                <a href="equipment.html" class="active">Equipment</a>
+    <header class="navbar">
+        <div class="container nav-inner">
+            <a class="logo" href="index.html">
+                <div class="logo-icon">🌾</div>
+                <div class="logo-text">
+                    <h2 data-i18n="brandTitle">Agro-Hub</h2>
+                    <p data-i18n="brandSubtitle">Smart Agriculture Portal</p>
+                </div>
+            </a>
+            <nav class="nav-links">
+                <a href="index.html" data-i18n="navDashboard">🏠 Dashboard</a>
+                <a href="market.html" data-i18n="navMarket">📈 Market</a>
+                <a href="weather.html" data-i18n="navWeather">🌦 Weather</a>
+                <a href="disease.html" data-i18n="navDisease">🌿 Disease Detection</a>
+                <a href="../prediction.html" data-i18n="navPredictions">🔮 Predictions</a>
+                <a href="equipment.html" class="active" data-i18n="navEquipment">🛠 Equipment</a>
             </nav>
-            <div class="auth-menu">
-                <select id="languageSelect" onchange="changePageLanguage(this.value)">
-                    <option value="en">English</option>
-                    <option value="mr">Marathi</option>
-                    <option value="hi">Hindi</option>
+            <div class="nav-right">
+                <select id="languageSelect" aria-label="Select Language">
+                    <option value="en">🇬🇧 English</option>
+                    <option value="mr">🇮🇳 मराठी</option>
+                    <option value="hi">🇮🇳 हिंदी</option>
                 </select>
-                <button class="btn btn-primary" onclick="FarmerAssistant.speak(getEquipmentSpeech())">Voice Help</button>
+                <div id="userArea">
+                    <button type="button" class="btn btn-primary" onclick="openLoginModal()" data-i18n="btnLogin">👤 Login</button>
+                </div>
             </div>
         </div>
-    </div>
+    </header>
 
     <section class="tool-hero">
         <div class="tool-hero-content">
-            <span class="hero-badge">Tools, prices, crop suitability</span>
-            <h1 id="equipHeroTitle">Find the right agricultural equipment near you</h1>
-            <p id="equipHeroText">Search by crop, budget, and location. Results include estimated price, best crop use, and nearby shop information.</p>
+            <span class="hero-badge" data-i18n="equipBadge">Tools, prices, crop suitability</span>
+            <h1 id="equipHeroTitle" data-i18n="equipHeroTitle">Find the right agricultural equipment near you</h1>
+            <p id="equipHeroText" data-i18n="equipHeroText">Search by crop, budget, and location. Results include estimated price, best crop use, and nearby shop information.</p>
             <div class="tool-search">
-                <input id="toolSearch" placeholder="Search tool, e.g. sprayer, pump, tiller">
+                <input id="toolSearch" data-i18n-placeholder="equipSearchPh" placeholder="Search tool, e.g. sprayer, pump, tiller">
                 <select id="cropFilter">
-                    <option value="">All crops</option>
+                    <option value="" data-i18n="equipAllCrops">All crops</option>
                     <option value="Cotton">Cotton</option>
                     <option value="Soybean">Soybean</option>
                     <option value="Onion">Onion</option>
                     <option value="Sugarcane">Sugarcane</option>
                     <option value="Tomato">Tomato</option>
+                    <option value="Potato">Potato</option>
                     <option value="Wheat">Wheat</option>
+                    <option value="Rice">Rice</option>
                 </select>
-                <button class="btn btn-primary" onclick="renderEquipment()">Search</button>
+                <button type="button" class="btn btn-primary" onclick="renderEquipment()" data-i18n="equipBtnSearch">🔍 Search</button>
             </div>
         </div>
     </section>
 
-    <main class="container">
+    <main class="container" style="padding-bottom: 48px;">
         <div class="assistant-strip card">
             <div>
-                <h3 id="equipVoiceTitle">Voice assistant for farmers</h3>
-                <p id="equipVoiceText">Use Voice Help to read results aloud in English, Marathi, or Hindi.</p>
+                <h3 id="equipVoiceTitle" data-i18n="equipVoiceTitle" style="margin:0 0 4px;color:#14532d;">Voice assistant for farmers</h3>
+                <p id="equipVoiceText" data-i18n="equipVoiceText" style="margin:0;color:#52606d;">Use Voice Help to read results aloud in English, Marathi, or Hindi.</p>
             </div>
-            <button class="btn btn-primary" id="equipReadBtn" onclick="FarmerAssistant.speak(getEquipmentSpeech())">Read Results</button>
-            <button class="btn btn-primary" id="equipListenBtn" onclick="FarmerAssistant.startListening(handleEquipmentVoice)">🎙 Speak</button>
-            <div class="voice-command-result" id="assistantCommandResult">Say a crop or tool name, for example sprayer, onion, cotton, or pump.</div>
+            <div class="assistant-actions">
+                <button type="button" class="btn btn-primary" id="equipReadBtn" onclick="FarmerAssistant.speak(getEquipmentSpeech())" data-i18n="equipReadBtn">🔊 Read Results</button>
+                <button type="button" class="btn btn-secondary" id="equipListenBtn" onclick="FarmerAssistant.startListening(handleEquipmentVoice)" data-i18n="equipListenBtn">🎙 Speak</button>
+            </div>
+            <div class="voice-command-result" id="assistantCommandResult" data-i18n="equipVoiceHint">Say a crop or tool name, for example sprayer, onion, cotton, or pump.</div>
         </div>
 
         <section id="equipmentResults" class="equipment-grid"></section>
 
         <section class="card">
-            <h3 id="equipHistoryTitle">Saved Farmer History</h3>
-            <div id="farmerHistoryList"></div>
-            <button class="btn btn-secondary" onclick="FarmerAssistant.clearHistory()">Clear History</button>
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+                <h3 id="equipHistoryTitle" data-i18n="equipHistoryTitle" style="margin:0;color:#14532d;">Saved Farmer History</h3>
+                <button type="button" class="btn btn-secondary" onclick="FarmerAssistant.clearHistory()" data-i18n="equipBtnClear">Clear History</button>
+            </div>
+            <div id="farmerHistoryList" style="margin-top:10px;"></div>
         </section>
     </main>
 
-    <script src="js/voice-assistant.js"></script>
+    <script src="js/i18n.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/nav.js"></script>
+    <script src="js/voice_assistent.js"></script>
+    <script src="js/agribot.js"></script>
     <script>
         const equipmentData = [
-            { name: 'Battery Sprayer 16L', price: 'Rs 2,800 - 4,500', crops: ['Cotton', 'Soybean', 'Tomato'], shop: 'Krushi Seva Kendra, Pune', distance: '3.2 km', use: 'Pesticide and nutrient spray' },
-            { name: 'Drip Irrigation Kit', price: 'Rs 8,000 - 18,000', crops: ['Onion', 'Tomato', 'Sugarcane'], shop: 'Jain Irrigation Dealer, Nashik', distance: '5.8 km', use: 'Water saving irrigation' },
-            { name: 'Mini Power Tiller', price: 'Rs 42,000 - 78,000', crops: ['Soybean', 'Wheat', 'Onion'], shop: 'Agro Tools Mart, Kolhapur', distance: '8.5 km', use: 'Soil preparation and intercultivation' },
-            { name: 'Mulching Paper Roll', price: 'Rs 1,600 - 3,200', crops: ['Tomato', 'Onion'], shop: 'Farm Inputs Store, Sangli', distance: '4.1 km', use: 'Weed control and moisture saving' },
-            { name: 'Sugarcane Trash Shredder', price: 'Rs 65,000 - 1,20,000', crops: ['Sugarcane'], shop: 'Maharashtra Agro Equipments, Pune', distance: '12 km', use: 'Residue management' },
-            { name: 'Seed Drill Attachment', price: 'Rs 22,000 - 45,000', crops: ['Wheat', 'Soybean', 'Cotton'], shop: 'Kisan Machinery, Nagpur', distance: '7.3 km', use: 'Uniform sowing and seed saving' }
+            {
+                id: 'sprayer',
+                category: { en: 'Plant Protection', mr: 'पीक संरक्षण', hi: 'पौध संरक्षण' },
+                name: { en: 'Battery Sprayer 16L', mr: 'बॅटरी स्प्रेयर १६ लिटर', hi: 'बैटरी स्प्रेयर 16 लीटर' },
+                desc: {
+                    en: '12V rechargeable knapsack sprayer with adjustable brass nozzle for uniform foliar spraying.',
+                    mr: 'एकसमान फवारणीसाठी १२V रिचार्जेबल बॅटरी पंप आणि अ‍ॅडजस्टेबल नोझल.',
+                    hi: 'समान छिड़काव के लिए 12V रिचार्जेबल बैटरी पंप और एडजस्टेबल नोजल।'
+                },
+                price: '₹2,800 – ₹4,500',
+                crops: ['Cotton', 'Soybean', 'Tomato', 'Potato'],
+                shop: 'Krushi Seva Kendra, Pune',
+                distance: '3.2 km',
+                use: {
+                    en: 'Pesticide and foliar nutrient spray',
+                    mr: 'कीटकनाशक व विद्राव्य खतांची फवारणी',
+                    hi: 'कीटनाशक और पोषक तत्वों का छिड़काव'
+                },
+                icon: '<svg viewBox="0 0 64 64" fill="none"><rect x="18" y="14" width="24" height="36" rx="6" fill="#16a34a" opacity="0.2" stroke="#15803d" stroke-width="2.5"/><path d="M24 14V10h12v4M42 26h10l6-6" stroke="#15803d" stroke-width="2.5" stroke-linecap="round"/><circle cx="58" cy="20" r="3" fill="#16a34a"/></svg>'
+            },
+            {
+                id: 'drip',
+                category: { en: 'Irrigation', mr: 'सिंचन', hi: 'सिंचाई' },
+                name: { en: 'Drip Irrigation Kit (1 Acre)', mr: 'ठिबक सिंचन संच (१ एकर)', hi: 'ड्रिप सिंचाई किट (1 एकड़)' },
+                desc: {
+                    en: 'Complete inline drip lateral kit with venturi fertigation injector and screen filter.',
+                    mr: 'व्हेंचुरी फर्टिगेशन आणि फिल्टरसह संपूर्ण ठिबक सिंचन संच (४५% पाणी बचत).',
+                    hi: 'वेंचुरी फर्टिगेशन और स्क्रीन फिल्टर सहित पूर्ण ड्रिप सिंचाई सेट (45% जल बचत)।'
+                },
+                price: '₹8,000 – ₹18,000',
+                crops: ['Onion', 'Tomato', 'Sugarcane', 'Cotton'],
+                shop: 'Jain Irrigation Dealer, Nashik',
+                distance: '5.8 km',
+                use: {
+                    en: 'Water-saving precision irrigation',
+                    mr: 'पाणी बचत व थेट मुळांजवळ सिंचन',
+                    hi: 'पानी की बचत और सटीक सिंचाई'
+                },
+                icon: '<svg viewBox="0 0 64 64" fill="none"><path d="M10 24h44M20 24v12M32 24v12M44 24v12" stroke="#15803d" stroke-width="3" stroke-linecap="round"/><path d="M20 42c0 3-3 6-3 6s-3-3-3-6a3 3 0 0 1 6 0Zm15 0c0 3-3 6-3 6s-3-3-3-6a3 3 0 0 1 6 0Zm15 0c0 3-3 6-3 6s-3-3-3-6a3 3 0 0 1 6 0Z" fill="#16a34a"/></svg>'
+            },
+            {
+                id: 'tiller',
+                category: { en: 'Land Prep', mr: 'मशागत', hi: 'जुताई' },
+                name: { en: 'Mini Power Tiller (7 HP)', mr: 'मिनी पॉवर टिलर (७ HP)', hi: 'मिनी पावर टिलर (7 HP)' },
+                desc: {
+                    en: 'Compact petrol/diesel rotary tiller ideal for intercultivation and weeding between narrow rows.',
+                    mr: 'दोन ओळींमधील कोळपणी, तण नियंत्रण आणि माती भुसभुशीत करण्यासाठी उपयुक्त.',
+                    hi: 'कतारों के बीच निराई-गुड़ाई और मिट्टी भुरभुरी बनाने के लिए उपयुक्त कॉम्पैक्ट टिलर।'
+                },
+                price: '₹42,000 – ₹78,000',
+                crops: ['Soybean', 'Wheat', 'Onion', 'Potato'],
+                shop: 'Agro Tools Mart, Kolhapur',
+                distance: '8.5 km',
+                use: {
+                    en: 'Soil preparation and intercultivation',
+                    mr: 'जमीन मशागत व आंतरमशागत',
+                    hi: 'मिट्टी की तैयारी और अंतर-जुताई'
+                },
+                icon: '<svg viewBox="0 0 64 64" fill="none"><circle cx="22" cy="44" r="10" stroke="#15803d" stroke-width="3" fill="#16a34a" opacity="0.2"/><path d="M22 44h18l10-18h8M22 34l8-12h12" stroke="#15803d" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+            },
+            {
+                id: 'mulch',
+                category: { en: 'Moisture Control', mr: 'आच्छादन', hi: 'मल्चिंग' },
+                name: { en: 'Silver-Black Mulching Film Roll', mr: 'सिल्व्हर-ब्लॅक मल्चिंग पेपर', hi: 'सिल्वर-ब्लैक मल्चिंग फिल्म' },
+                desc: {
+                    en: '25-micron UV-stabilized mulch film that prevents weeds, conserves moisture, and repels aphids.',
+                    mr: '२५ मायक्रॉन मल्चिंग फिल्म — तण नियंत्रण, ओलावा टिकवणे आणि रसशोषक कीड नियंत्रण.',
+                    hi: '25 माइक्रोन UV मल्च फिल्म — खरपतवार रोकथाम, नमी संरक्षण और कीट नियंत्रण।'
+                },
+                price: '₹1,600 – ₹3,200',
+                crops: ['Tomato', 'Onion', 'Potato'],
+                shop: 'Farm Inputs Store, Sangli',
+                distance: '4.1 km',
+                use: {
+                    en: 'Weed suppression & moisture conservation',
+                    mr: 'तण नियंत्रण आणि ओलावा संवर्धन',
+                    hi: 'खरपतवार नियंत्रण और नमी संरक्षण'
+                },
+                icon: '<svg viewBox="0 0 64 64" fill="none"><rect x="10" y="20" width="44" height="24" rx="4" fill="#16a34a" opacity="0.18" stroke="#15803d" stroke-width="2.5"/><ellipse cx="18" cy="32" rx="4" ry="12" stroke="#15803d" stroke-width="2.5" fill="#bbf7d0"/></svg>'
+            },
+            {
+                id: 'shredder',
+                category: { en: 'Residue Care', mr: 'अवशेष व्यवस्थापन', hi: 'अवशेष प्रबंधन' },
+                name: { en: 'Sugarcane Trash Shredder', mr: 'ऊस पाचट कुट्टी यंत्र', hi: 'गन्ना पत्ता श्रेडर' },
+                desc: {
+                    en: 'Tractor-mounted rotary shredder turning sugarcane trash into organic mulch in a single pass.',
+                    mr: 'उसाचे पाचट शेतातच बारीक करून सेंद्रिय खत तयार करणारे ट्रॅक्टरचलित यंत्र.',
+                    hi: 'गन्ने की सूखी पत्तियों को खेत में ही जैविक खाद (मल्च) में बदलने वाला ट्रैक्टर यंत्र।'
+                },
+                price: '₹65,000 – ₹1,20,000',
+                crops: ['Sugarcane'],
+                shop: 'Maharashtra Agro Equipments, Pune',
+                distance: '12.0 km',
+                use: {
+                    en: 'In-situ residue mulching & soil enrichment',
+                    mr: 'पाचट व्यवस्थापन व सेंद्रिय कर्ब वाढ',
+                    hi: 'फसल अवशेष मल्चिंग और मिट्टी उर्वरता'
+                },
+                icon: '<svg viewBox="0 0 64 64" fill="none"><rect x="12" y="22" width="40" height="22" rx="5" fill="#16a34a" opacity="0.2" stroke="#15803d" stroke-width="2.5"/><path d="M20 44v6M32 44v6M44 44v6M24 22l4-8h8l4 8" stroke="#15803d" stroke-width="2.5" stroke-linecap="round"/></svg>'
+            },
+            {
+                id: 'seeddrill',
+                category: { en: 'Sowing', mr: 'पेरणी', hi: 'बुवाई' },
+                name: { en: 'Multi-Crop Seed Drill', mr: 'बहुपीक पेरणी यंत्र (सीड ड्रिल)', hi: 'मल्टी-क्रॉप सीड ड्रिल' },
+                desc: {
+                    en: 'Precision seed-cum-fertilizer drill ensuring uniform depth, spacing, and up to 20% seed saving.',
+                    mr: 'अचूक खोली व अंतरावर बियाणे आणि खत पेरणी करणारे यंत्र (२०% बियाणे बचत).',
+                    hi: 'समान गहराई और दूरी पर बीज व खाद बुवाई करने वाला यंत्र (20% बीज बचत)।'
+                },
+                price: '₹22,000 – ₹45,000',
+                crops: ['Wheat', 'Soybean', 'Cotton', 'Rice'],
+                shop: 'Kisan Machinery, Nagpur',
+                distance: '7.3 km',
+                use: {
+                    en: 'Uniform sowing and basal fertilizer placement',
+                    mr: 'एकसमान पेरणी आणि खत व्यवस्थापन',
+                    hi: 'समान बुवाई और बेसल खाद वितरण'
+                },
+                icon: '<svg viewBox="0 0 64 64" fill="none"><path d="M12 20h40l-4 14H16L12 20Z" fill="#16a34a" opacity="0.2" stroke="#15803d" stroke-width="2.5"/><path d="M20 34v14M32 34v14M44 34v14" stroke="#15803d" stroke-width="2.5" stroke-linecap="round"/></svg>'
+            }
         ];
 
-        const equipmentTranslations = {
-            en: {
-                equipHeroTitle: 'Find the right agricultural equipment near you',
-                equipHeroText: 'Search by crop, budget, and location. Results include estimated price, best crop use, and nearby shop information.',
-                equipVoiceTitle: 'Voice assistant for farmers',
-                equipVoiceText: 'Use Voice Help to read results aloud in English, Marathi, or Hindi.',
-                equipReadBtn: 'Read Results',
-                equipListenBtn: '🎙 Speak',
-                equipHistoryTitle: 'Saved Farmer History'
-            },
-            mr: {
-                equipHeroTitle: 'जवळची योग्य कृषी उपकरणे शोधा',
-                equipHeroText: 'पीक, बजेट आणि स्थानानुसार उपकरणे शोधा. किंमत, उपयोग आणि जवळचे दुकान पहा.',
-                equipVoiceTitle: 'शेतकऱ्यांसाठी आवाज सहाय्यक',
-                equipVoiceText: 'निकाल इंग्रजी, मराठी किंवा हिंदीमध्ये मोठ्याने ऐका.',
-                equipReadBtn: 'निकाल वाचा',
-                equipListenBtn: '🎙 बोला',
-                equipHistoryTitle: 'सेव्ह केलेला शेतकरी इतिहास'
-            },
-            hi: {
-                equipHeroTitle: 'अपने पास सही कृषि उपकरण खोजें',
-                equipHeroText: 'फसल, बजट और स्थान के अनुसार उपकरण खोजें। कीमत, उपयोग और नजदीकी दुकान देखें।',
-                equipVoiceTitle: 'किसानों के लिए आवाज सहायक',
-                equipVoiceText: 'परिणाम अंग्रेजी, हिंदी या मराठी में सुनें।',
-                equipReadBtn: 'परिणाम सुनें',
-                equipListenBtn: '🎙 बोलें',
-                equipHistoryTitle: 'सेव किसान इतिहास'
-            }
-        };
-
-        function changePageLanguage(lang) {
-            localStorage.setItem('farmerAssistantLang', lang);
-            const dict = equipmentTranslations[lang] || equipmentTranslations.en;
-            Object.entries(dict).forEach(([id, text]) => {
-                const el = document.getElementById(id);
-                if (el) el.textContent = text;
-            });
+        function activeLang() {
+            return window.AgroI18n ? window.AgroI18n.getLang() : 'en';
+        }
+        function tr(key, fallback) {
+            return window.AgroI18n ? window.AgroI18n.t(key) : (fallback || key);
         }
 
         function renderEquipment() {
-            const query = document.getElementById('toolSearch').value.toLowerCase();
+            const lang = activeLang();
+            const query = (document.getElementById('toolSearch').value || '').toLowerCase();
             const crop = document.getElementById('cropFilter').value;
             const box = document.getElementById('equipmentResults');
 
             const results = equipmentData.filter(item => {
-                const matchesSearch = !query || item.name.toLowerCase().includes(query) || item.use.toLowerCase().includes(query);
+                const n = (item.name[lang] || item.name.en).toLowerCase();
+                const d = (item.desc[lang] || item.desc.en).toLowerCase();
+                const u = (item.use[lang] || item.use.en).toLowerCase();
+                const nEn = item.name.en.toLowerCase();
+                const matchesSearch = !query || n.includes(query) || nEn.includes(query) || d.includes(query) || u.includes(query);
                 const matchesCrop = !crop || item.crops.includes(crop);
                 return matchesSearch && matchesCrop;
             });
 
             if (!results.length) {
-                box.innerHTML = '<div class="card">No equipment found. Try another crop or tool name.</div>';
+                box.innerHTML = `<div class="card" style="grid-column:1/-1;text-align:center;">${tr('equipEmpty', 'No equipment found.')}</div>`;
                 return;
             }
 
-            box.innerHTML = results.map(item => `
-                <article class="card equipment-card">
-                    <h3>${item.name}</h3>
-                    <div class="price">${item.price}</div>
-                    <p><strong>Best for:</strong> ${item.use}</p>
-                    <p><strong>Nearest shop:</strong> ${item.shop}</p>
-                    <p><strong>Distance:</strong> ${item.distance}</p>
-                    <div class="chips">${item.crops.map(c => `<span class="chip">${c}</span>`).join('')}</div>
-                    <button class="btn btn-primary" onclick="saveTool('${item.name}', '${item.shop}')">Save</button>
-                </article>
-            `).join('');
+            box.innerHTML = results.map(item => {
+                const name = item.name[lang] || item.name.en;
+                const desc = item.desc[lang] || item.desc.en;
+                const use = item.use[lang] || item.use.en;
+                const cat = item.category[lang] || item.category.en;
+                return `
+                    <article class="card equipment-card">
+                        <div class="equip-media">
+                            ${item.icon}
+                            <span class="equip-cat-badge">${cat}</span>
+                        </div>
+                        <div class="equip-body">
+                            <h3>${name}</h3>
+                            <p class="equip-desc">${desc}</p>
+                            <div class="price">${item.price}</div>
+                            <div class="equip-meta">
+                                <p><strong>${tr('equipBestFor', 'Best for:')}</strong> ${use}</p>
+                                <p><strong>${tr('equipShop', 'Nearest shop:')}</strong> ${item.shop}</p>
+                                <p><strong>${tr('equipDistance', 'Distance:')}</strong> ${item.distance}</p>
+                            </div>
+                            <div class="chips">${item.crops.map(c => `<span class="chip">${c}</span>`).join('')}</div>
+                            <div class="equip-actions">
+                                <button type="button" class="btn btn-primary" onclick="saveTool('${name.replace(/'/g, "\\'")}', '${item.shop.replace(/'/g, "\\'")}')">${tr('equipSaveBtn', '💾 Save')}</button>
+                                <button type="button" class="btn btn-secondary" onclick="askBotTool('${item.name.en.replace(/'/g, "\\'")}')">${tr('equipAskBotBtn', '🤖 Ask AgriBot')}</button>
+                            </div>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+        }
+
+        function askBotTool(toolName) {
+            if (window.AgroBot && window.AgroBot.ask) {
+                const lang = activeLang();
+                const q = lang === 'mr'
+                    ? `${toolName} वापरण्याचे फायदे आणि अनुदान माहिती सांगा.`
+                    : lang === 'hi'
+                        ? `${toolName} के उपयोग, फायदे और सब्सिडी के बारे में बताएं।`
+                        : `Tell me the best crop use and subsidy options for ${toolName}.`;
+                window.AgroBot.ask(q);
+            }
         }
 
         function handleEquipmentVoice(transcript) {
             const text = transcript.toLowerCase();
             document.getElementById('assistantCommandResult').textContent = transcript;
-
             const cropMap = {
                 'cotton': 'Cotton', 'कपास': 'Cotton', 'कापूस': 'Cotton',
                 'soybean': 'Soybean', 'सोयाबीन': 'Soybean',
                 'onion': 'Onion', 'प्याज': 'Onion', 'कांदा': 'Onion',
                 'sugarcane': 'Sugarcane', 'गन्ना': 'Sugarcane', 'ऊस': 'Sugarcane',
                 'tomato': 'Tomato', 'टमाटर': 'Tomato', 'टोमॅटो': 'Tomato',
-                'wheat': 'Wheat', 'गेहूं': 'Wheat', 'गहू': 'Wheat'
+                'potato': 'Potato', 'आलू': 'Potato', 'बटाटा': 'Potato',
+                'wheat': 'Wheat', 'गेहूं': 'Wheat', 'गहू': 'Wheat',
+                'rice': 'Rice', 'धान': 'Rice', 'भात': 'Rice'
             };
-
             Object.entries(cropMap).forEach(([word, crop]) => {
-                if (text.includes(word.toLowerCase())) document.getElementById('cropFilter').value = crop;
+                if (text.includes(word)) document.getElementById('cropFilter').value = crop;
             });
-
-            const toolWords = ['sprayer', 'pump', 'tiller', 'drip', 'mulch', 'seed', 'फवारणी', 'पंप', 'उपकरण', 'औजार', 'मशीन'];
-            const foundTool = toolWords.find(word => text.includes(word.toLowerCase()));
+            const toolWords = ['sprayer', 'pump', 'tiller', 'drip', 'mulch', 'seed', 'shredder'];
+            const foundTool = toolWords.find(word => text.includes(word));
             if (foundTool) document.getElementById('toolSearch').value = foundTool;
-
             renderEquipment();
             FarmerAssistant.speak(getEquipmentSpeech());
             FarmerAssistant.saveHistory('Voice equipment search', transcript);
@@ -284,15 +539,18 @@
 
         function saveTool(name, shop) {
             FarmerAssistant.saveHistory('Equipment search', `${name} at ${shop}`);
-            FarmerAssistant.speak(`${name}. Available near ${shop}.`);
+            FarmerAssistant.speak(`${name}. ${shop}.`);
         }
 
         function getEquipmentSpeech() {
             const cards = [...document.querySelectorAll('.equipment-card h3')].map(el => el.textContent);
-            if (!cards.length) return 'No equipment results are visible. Search by crop or tool name.';
-            return `Found ${cards.length} equipment options. ${cards.slice(0, 3).join(', ')}.`;
+            if (!cards.length) return tr('equipEmpty', 'No equipment results are visible.');
+            return `${cards.slice(0, 3).join(', ')}.`;
         }
 
+        document.getElementById('toolSearch').addEventListener('input', renderEquipment);
+        document.getElementById('cropFilter').addEventListener('change', renderEquipment);
+        window.addEventListener('agro:langchange', renderEquipment);
         window.addEventListener('DOMContentLoaded', renderEquipment);
     </script>
 </body>

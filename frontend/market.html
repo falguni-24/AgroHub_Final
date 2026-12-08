@@ -9,6 +9,7 @@
 <title>Market Prices | AgriGuard Maharashtra</title>
 
 <link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/theme.css">
 
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
@@ -208,8 +209,8 @@ footer{
             </div>
 
             <div class="logo-text">
-                <h2>Maharashtra Agriculture</h2>
-                <p>Smart Farming Portal</p>
+                <h2 data-i18n="brandTitle">Agro-Hub</h2>
+                <p data-i18n="brandSubtitle">Smart Agriculture Portal</p>
             </div>
 
         </a>
@@ -218,27 +219,27 @@ footer{
         <nav class="nav-links">
 
             <a href="index.html">
-                🏠 Dashboard
+                <span data-i18n="navDashboard">🏠 Dashboard</span>
             </a>
 
             <a href="market.html" class="active">
-                📈 Market
+                <span data-i18n="navMarket">📈 Market</span>
             </a>
 
             <a href="weather.html">
-                🌦 Weather
+                <span data-i18n="navWeather">🌦 Weather</span>
             </a>
 
             <a href="disease.html">
-                🌿 Disease
+                <span data-i18n="navDisease">🌿 Disease Detection</span>
             </a>
 
-            <a href="predictions.html">
-                🔮 Predictions
+            <a href="../prediction.html">
+                <span data-i18n="navPredictions">🔮 Predictions</span>
             </a>
 
             <a href="equipment.html">
-                🛠 Equipment
+                <span data-i18n="navEquipment">🛠 Equipment</span>
             </a>
 
         </nav>
@@ -249,7 +250,7 @@ footer{
             <select
                 class="lang-select"
                 id="languageSelect"
-                onchange="changePageLanguage(this.value)"
+                
             >
 
                 <option value="en">
@@ -274,7 +275,7 @@ footer{
                     id="loginBtn"
                     onclick="openLoginModal()"
                 >
-                    👤 Login
+                    <span data-i18n="btnLogin">👤 Login</span>
                 </button>
 
             </div>
@@ -301,14 +302,9 @@ footer{
         "
     >
 
-        <h1>
-            📈 Maharashtra Mandi Rates
-        </h1>
+        <h1 data-i18n="mktHeroTitle">📈 Maharashtra Mandi Rates</h1>
 
-        <p>
-            Live, district-wise market prices
-            from Government of India data.
-        </p>
+        <p data-i18n="mktHeroSub">Live, district-wise market prices from Government of India data.</p>
 
 
         <div
@@ -323,7 +319,7 @@ footer{
                 onclick="loadMarketData()"
                 class="btn btn-primary"
             >
-                🔄 Refresh Rates
+                <span data-i18n="mktBtnRefresh">🔄 Refresh Rates</span>
             </button>
 
 
@@ -331,7 +327,7 @@ footer{
                 href="index.html"
                 class="btn btn-ghost"
             >
-                🏠 Dashboard
+                <span data-i18n="navDashboard">🏠 Dashboard</span>
             </a>
 
         </div>
@@ -351,9 +347,7 @@ footer{
 
     <select id="district">
 
-        <option value="">
-            All Districts (Maharashtra)
-        </option>
+        <option value="" data-i18n="mktAllDistricts">All Districts (Maharashtra)</option>
 
         <option value="Pune" selected>
             Pune
@@ -416,9 +410,7 @@ footer{
 
     <select id="crop">
 
-        <option value="">
-            All Crops
-        </option>
+        <option value="" data-i18n="mktAllCrops">All Crops</option>
 
         <option value="Onion">
             Onion
@@ -435,9 +427,9 @@ footer{
         <option value="Tomato">
             Tomato
         </option>
-        <option value="Dhule">
-    Dhule
-</option>
+        <option value="Potato">Potato</option>
+        <option value="Brinjal">Brinjal (Eggplant)</option>
+        <option value="Okra">Okra (Lady Finger)</option>
 
         <option value="Sugarcane">
             Sugarcane
@@ -455,21 +447,17 @@ footer{
 
 
     <button onclick="loadMarketData()">
-        🔄 Refresh
-    </button>
+        <span data-i18n="mktBtnRefresh">🔄 Refresh</span></button>
 
 
     <button
         class="btn-secondary"
         onclick="getUserLocation()"
     >
-        📍 Use My Location
-    </button>
+        <span data-i18n="mktBtnLocation">📍 Use My Location</span></button>
 
 
-    <span id="locationText">
-        Location not detected
-    </span>
+    <span id="locationText" data-i18n="mktLocInit">Location not detected</span>
 
 </div>
 
@@ -481,7 +469,7 @@ footer{
     class="loading"
 >
 
-    ⏳ Loading real market prices...
+    <span data-i18n="mktLoading">⏳ Loading live market prices...</span>
 
 </div>
 
@@ -507,7 +495,7 @@ footer{
 <div class="chart-card">
 
     <h3>
-        Today's Modal Price by Market
+        <span data-i18n="mktChartTitle">Today's Modal Price by Market</span>
     </h3>
 
     <canvas id="priceChart"></canvas>
@@ -531,7 +519,7 @@ footer{
 
 <footer>
 
-    © 2026 AgriGuard Maharashtra
+    <span data-i18n="footerText">© 2026 Agro-Hub Maharashtra Agriculture</span>
 
 </footer>
 
@@ -1415,6 +1403,21 @@ document
    INITIAL LOAD
 ===================================================== */
 
+
+const FALLBACK_MANDI = [
+    { market: "Pune APMC", district: "Pune", crop: "Onion", min: 1500, max: 2350, modal: 1950, date: "Today" },
+    { market: "Lasalgaon APMC", district: "Nashik", crop: "Onion", min: 1650, max: 2500, modal: 2100, date: "Today" },
+    { market: "Nagpur Kalamna", district: "Nagpur", crop: "Soybean", min: 4300, max: 4750, modal: 4520, date: "Today" },
+    { market: "Kolhapur APMC", district: "Kolhapur", crop: "Sugarcane", min: 3200, max: 3650, modal: 3450, date: "Today" },
+    { market: "Pune APMC", district: "Pune", crop: "Tomato", min: 900, max: 1850, modal: 1400, date: "Today" },
+    { market: "Satara APMC", district: "Satara", crop: "Potato", min: 1350, max: 2100, modal: 1750, date: "Today" },
+    { market: "Nagpur APMC", district: "Nagpur", crop: "Cotton", min: 6800, max: 7450, modal: 7120, date: "Today" },
+    { market: "Pune APMC", district: "Pune", crop: "Wheat", min: 2250, max: 2650, modal: 2450, date: "Today" }
+];
+window.addEventListener("agro:langchange", () => {
+    if (typeof loadMarketData === "function") loadMarketData();
+});
+
 window.addEventListener(
     "load",
     function(){
@@ -1429,14 +1432,12 @@ window.addEventListener(
 
 <!-- YOUR EXISTING SCRIPTS -->
 
-<script src="js/firebase-config.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/api.js"></script>
 
-<script
-    type="module"
-    src="js/auth.js">
-</script>
+<script src="js/auth.js"></script>
 
-<script src="js/nav.js"></script>
+<script src="js/nav.js"></script><script src="js/agribot.js"></script>
 
 
 </body>

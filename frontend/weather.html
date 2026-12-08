@@ -523,6 +523,7 @@
         }
     }
 </style>
+<link rel="stylesheet" href="css/theme.css">
 </head>
 <body>
 
@@ -531,30 +532,31 @@
         <a class="logo" href="index.html">
             <div class="logo-icon">🌾</div>
             <div class="logo-text">
-                <h2>Maharashtra Agriculture</h2>
-                <p>Smart Farming Portal</p>
+                <h2 data-i18n="brandTitle">Agro-Hub</h2>
+                <p data-i18n="brandSubtitle">Smart Agriculture Portal</p>
             </div>
         </a>
 
         <nav class="nav-links">
-            <a href="index.html">🏠 Dashboard</a>
-            <a href="market.html">📈 Market</a>
-            <a href="weather.html" class="active">🌦 Weather</a>
-            <a href="news.html">📰 News</a>
-            <a href="disease.html">🌿 Disease</a>
-            <a href="predictions.html">🔮 Predictions</a>
+            <a href="index.html" data-i18n="navDashboard">🏠 Dashboard</a>
+            <a href="market.html" data-i18n="navMarket">📈 Market</a>
+            <a href="weather.html" class="active" data-i18n="navWeather">🌦 Weather</a>
+            <a href="index.html#newsList" data-i18n="navNews">📰 News</a>
+            <a href="disease.html" data-i18n="navDisease">🌿 Disease Detection</a>
+            <a href="../prediction.html" data-i18n="navPredictions">🔮 Predictions</a>
+            <a href="equipment.html" data-i18n="navEquipment">🛠 Equipment</a>
         </nav>
 
         <div class="nav-right">
-            <select class="lang-select" id="languageSelect" onchange="changePageLanguage(this.value)">
+            <select class="lang-select" id="languageSelect" >
                 <option value="en">English</option>
                 <option value="mr">मराठी</option>
                 <option value="hi">हिंदी</option>
             </select>
             <div id="userArea">
-              <button class="btn btn-primary" onclick="openLoginModal()">👤 Login</button>
+              <button class="btn btn-primary" onclick="openLoginModal()" data-i18n="btnLogin">👤 Login</button>
             </div>
-            <button class="btn btn-primary" onclick="autoDetectLocation()">📍 Auto Detect</button>
+            <button class="btn btn-primary" onclick="autoDetectLocation()" data-i18n="btnAutoDetect">📍 Auto Detect</button>
         </div>
     </div>
 </header>
@@ -564,25 +566,23 @@
     <a href="index.html">Dashboard</a>
     <a href="market.html">Market Prices</a>
     <a href="weather.html">Weather</a>
-    <a href="news.html">News</a>
+    <a href="index.html#newsList">News</a>
     <a href="disease.html">Disease Detection</a>
-    <a href="predictions.html">Predictions</a>
+    <a href="../prediction.html">Predictions</a>
 </div>
 
 <div class="container weather-page">
 
-    <a href="index.html" class="back-btn">← Back To Dashboard</a>
+    <a href="index.html" class="back-btn" data-i18n="wxBackBtn">← Back To Dashboard</a>
 
     <div class="weather-header">
-        <h1>🌾 Maharashtra Smart Weather Dashboard</h1>
-        <p>
-            Live weather intelligence for farmers — current conditions, humidity, wind, rainfall and a 5‑day forecast.
-        </p>
+        <h1 data-i18n="wxHeroTitle">🌾 Maharashtra Smart Weather Dashboard</h1>
+        <p data-i18n="wxHeroSub">Live weather intelligence for farmers — current conditions, humidity, wind, rainfall and a 5-day forecast.</p>
 
         <div style="margin-top:12px;display:flex;gap:10px;flex-wrap:wrap;">
             <a href="market.html" class="btn btn-ghost">📈 Market Prices</a>
             <a href="disease.html" class="btn btn-ghost">🌿 Disease Scan</a>
-            <button class="btn btn-primary" onclick="autoDetectLocation()">📍 Auto Detect</button>
+            <button class="btn btn-primary" onclick="autoDetectLocation()" data-i18n="btnAutoDetect">📍 Auto Detect</button>
         </div>
 
         <div class="weather-search">
@@ -610,8 +610,8 @@
                 <option value="Osmanabad">Osmanabad</option>
             </select>
 
-            <button onclick="getWeather()">Get Weather</button>
-            <button class="btn btn-light" onclick="refreshWeather()">Refresh</button>
+            <button onclick="getWeather()" data-i18n="wxBtnGet">Get Weather</button>
+            <button class="btn btn-light" onclick="refreshWeather()" data-i18n="wxBtnRefresh">🔄 Refresh</button>
         </div>
 
         <div class="status-card">
@@ -622,7 +622,7 @@
             <div class="status-right" id="updatedAt">Last updated: --</div>
         </div>
 
-        <div class="loading" id="loadingText">Loading live weather…</div>
+        <div class="loading" id="loadingText" data-i18n="wxLoading">Loading live weather…</div>
         <div class="error-box" id="errorBox"></div>
     </div>
 
@@ -635,33 +635,33 @@
 
     <div class="weather-grid">
         <div class="weather-box">
-            <h3>💧 Humidity</h3>
+            <h3 data-i18n="wxHumTitle">💧 Humidity</h3>
             <div class="weather-value" id="humidity">--</div>
         </div>
 
         <div class="weather-box">
-            <h3>💨 Wind Speed</h3>
+            <h3 data-i18n="wxWindTitle">💨 Wind Speed</h3>
             <div class="weather-value" id="windSpeed">--</div>
         </div>
 
         <div class="weather-box">
-            <h3>🌧 Rainfall</h3>
+            <h3 data-i18n="wxRainTitle">🌧 Rainfall</h3>
             <div class="weather-value" id="rainfall">--</div>
         </div>
 
         <div class="weather-box">
-            <h3>🌡 Feels Like</h3>
+            <h3 data-i18n="wxFeelsTitle">🌡 Feels Like</h3>
             <div class="weather-value" id="feelsLike">--</div>
         </div>
     </div>
 
     <div class="forecast-section">
-        <h2 class="forecast-title">5 Day Forecast</h2>
+        <h2 class="forecast-title" data-i18n="wxForecastTitle">5 Day Forecast</h2>
         <div class="forecast-grid" id="forecastContainer"></div>
     </div>
 
     <footer>
-        © 2026 AgriGuard Maharashtra
+        <span data-i18n="footerText">© 2026 Agro-Hub Maharashtra Agriculture</span>
     </footer>
 </div>
 
@@ -883,14 +883,19 @@
         });
     }
 
+    window.addEventListener("agro:langchange", () => {
+        const d = document.getElementById("districtSelect").value || "Pune";
+        loadWeatherByDistrict(d);
+    });
     window.onload = () => {
         document.getElementById("districtSelect").value = "Pune";
         getWeather();
     };
 </script>
 
-<script src="js/firebase-config.js"></script>
-<script type="module" src="js/auth.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/api.js"></script>
+<script src="js/auth.js"></script><script src="js/agribot.js"></script>
 <script src="js/nav.js"></script>
 
 </body>

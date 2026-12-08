@@ -8,6 +8,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Noto+Sans:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/theme.css">
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <style>
 :root {
@@ -43,14 +44,7 @@ body{
     background-position: center;
     background-repeat: no-repeat;
     background-attachment: fixed;
-}
-
-  background-size:cover;
-  background-position:center;
-  background-repeat:no-repeat;
-  background-attachment:fixed;
-
-  color:#ecfdf5;
+    color:#ecfdf5;
 }
 .container{
 
@@ -981,22 +975,6 @@ transform:translateY(60px);
 opacity:1;
 
 transform:translateY(0);
-
-}
-
-}
-animation:bgZoom 25s ease-in-out infinite alternate;
-@keyframes bgZoom{
-
-0%{
-
-background-size:100%;
-
-}
-
-100%{
-
-background-size:108%;
 
 }
 
@@ -2290,42 +2268,44 @@ box-shadow:0 0 0 0 rgba(34,197,94,0);
             </div>
 
             <div class="logo-text">
-                <h2>AgriGuard <span>AI</span></h2>
-                  <p>Smart Agriculture Dashboard</p> 
+                <h2 data-i18n="brandTitle">Agro-Hub</h2>
+                  <p data-i18n="brandSubtitle">Smart Agriculture Portal</p> 
             </div>
         </a>
 
         <nav class="nav-links">
 
             <a href="#" class="active">
-                🏠 Dashboard
+                <span data-i18n="navDashboard">🏠 Dashboard</span>
             </a>
 
             <a href="weather.html">
-                🌦 Weather
+                <span data-i18n="navWeather">🌦 Weather</span>
             </a>
 
             <a href="market.html">
-                📈 Market
+                <span data-i18n="navMarket">📈 Market</span>
             </a>
 
             <a href="disease.html">
-                🌿 Disease Detection
+                <span data-i18n="navDisease">🌿 Disease Detection</span>
             </a>
 
-            <a href="crop.html">
-                🤖 Crop AI
+            <a href="#crop-recommendation-section">
+                <span data-i18n="navCropAI">🤖 Crop AI</span>
             </a>
 
-            <a href="schemes.html">
-                🏛 Schemes
+            <a href="#schemes-section">
+                <span data-i18n="navSchemes">🏛 Schemes</span>
             </a>
+
+            <a href="equipment.html"><span data-i18n="navEquipment">🛠 Equipment</span></a>
 
         </nav>
 
         <div class="nav-right">
 
-          <select class="lang-select" id="languageSelect" onchange="changeLanguage(this.value)">
+          <select class="lang-select" id="languageSelect" >
             <option value="en">🇬🇧 English</option>
             <option value="mr">🇮🇳 मराठी</option>
             <option value="hi">🇮🇳 हिंदी</option>
@@ -2357,14 +2337,14 @@ disease detection, market prices and timely scheme alerts for Maharashtra farmer
 </p>
 
 <div style="margin:18px 0;display:flex;gap:12px;flex-wrap:wrap;align-items:center">
-  <a href="market.html" class="btn btn-primary">📈 View Market Prices</a>
-  <a href="disease.html" class="btn btn-ghost">🌿 Detect Disease</a>
-  <a href="predictions.html" class="btn btn-outline">🔮 Run Prediction</a>
+  <a href="market.html" class="btn btn-primary" data-i18n="btnViewMarket">📈 View Market Prices</a>
+  <a href="disease.html" class="btn btn-ghost" data-i18n="btnDetectDisease">🌿 Detect Disease</a>
+  <a href="../prediction.html" class="btn btn-outline" data-i18n="btnRunPrediction">🔮 Run Prediction</a>
 </div>
 
 <div class="district-row">
         <select class="district-select" id="districtSelect" onchange="updateDashboard(this.value)">
-          <option value="">📍 Select your district</option>
+          <option value="" data-i18n="selectDistrictPh">📍 Select your district</option>
           <option value="Pune">Pune</option>
           <option value="Nashik">Nashik</option>
           <option value="Nagpur">Nagpur</option>
@@ -2382,7 +2362,7 @@ disease detection, market prices and timely scheme alerts for Maharashtra farmer
           <option value="Latur">Latur</option>
           <option value="Nanded">Nanded</option>
         </select>
-        <button class="btn btn-primary" onclick="autoDetect()" id="autoDetectBtn">📍 Auto Detect</button>
+        <button class="btn btn-primary" onclick="autoDetect()" id="autoDetectBtn" data-i18n="btnAutoDetect">📍 Auto Detect</button>
       </div>
     </div>
   </div>
@@ -2403,25 +2383,25 @@ disease detection, market prices and timely scheme alerts for Maharashtra farmer
         <div class="sc-icon">🌦️</div>
         <div class="sc-title" id="cardWeather">Weather Report</div>
         <div class="sc-desc" id="cardWeatherText">Know rain, humidity, and wind before planning farm work.</div>
-        <div class="sc-arrow">View weather →</div>
+        <div class="sc-arrow" data-i18n="cardWeatherAction">View weather →</div>
       </div>
       <div class="service-card" onclick="smoothScroll('#market-section')">
         <div class="sc-icon">📈</div>
         <div class="sc-title" id="cardMarket">Market Prices</div>
         <div class="sc-desc" id="cardMarketText">Check today's mandi rates and make better selling decisions.</div>
-        <div class="sc-arrow">Check prices →</div>
+        <div class="sc-arrow" data-i18n="cardMarketAction">Check prices →</div>
       </div>
-      <div class="service-card" onclick="smoothScroll('#disease-section')">
+      <div class="service-card" onclick="window.location.href='disease.html'">
         <div class="sc-icon">🌱</div>
         <div class="sc-title" id="cardAdvice">Crop Advice</div>
         <div class="sc-desc" id="cardAdviceText">Get crop guidance based on your region and season.</div>
-        <div class="sc-arrow">Get advice →</div>
+        <div class="sc-arrow" data-i18n="cardAdviceAction">Open tool →</div>
       </div>
       <div class="service-card" onclick="smoothScroll('#schemes-section')">
         <div class="sc-icon">🧾</div>
         <div class="sc-title" id="cardSchemes">Govt Schemes</div>
         <div class="sc-desc" id="cardSchemesText">Explore PM-KISAN, Shetkari Sahayata, and more.</div>
-        <div class="sc-arrow">Explore schemes →</div>
+        <div class="sc-arrow" data-i18n="cardSchemesAction">Explore schemes →</div>
       </div>
     </div>
   </div>
@@ -2434,7 +2414,7 @@ disease detection, market prices and timely scheme alerts for Maharashtra farmer
 
       <div class="card" id="weather-section">
         <div class="card-head">
-          <h3>🌤 Current Weather</h3>
+          <h3 data-i18n="dashWeatherTitle">🌤 Current Weather</h3>
           <span class="tag live">Live</span>
         </div>
         <div class="card-body">
@@ -2453,15 +2433,15 @@ disease detection, market prices and timely scheme alerts for Maharashtra farmer
             </div>
             <div class="weather-stats-row">
               <div class="ws-item">
-                <div class="ws-label">Humidity</div>
+                <div class="ws-label" data-i18n="lblHumidity">Humidity</div>
                 <div class="ws-value" id="humidity">--%</div>
               </div>
               <div class="ws-item">
-                <div class="ws-label">Wind</div>
+                <div class="ws-label" data-i18n="lblWind">Wind</div>
                 <div class="ws-value" id="windSpeed">--</div>
               </div>
               <div class="ws-item">
-                <div class="ws-label">Rain %</div>
+                <div class="ws-label" data-i18n="lblRainPct">Rain %</div>
                 <div class="ws-value" id="rainfall">--%</div>
               </div>
             </div>
@@ -2482,7 +2462,7 @@ disease detection, market prices and timely scheme alerts for Maharashtra farmer
 
       <div class="card">
         <div class="card-head">
-          <h3>⚠️ Risk Assessment</h3>
+          <h3 data-i18n="dashRiskTitle">⚠️ Risk Assessment</h3>
           <span class="tag warn" id="riskTag">Advisory</span>
         </div>
         <div class="card-body">
@@ -2496,17 +2476,17 @@ disease detection, market prices and timely scheme alerts for Maharashtra farmer
             <div class="risk-score-line">Risk score: <strong id="riskScore">--</strong>/100 &nbsp;·&nbsp; <span id="districtName">your district</span></div>
             <div class="risk-bars">
               <div class="rb-row">
-                <span class="rb-label">Rainfall</span>
+                <span class="rb-label" data-i18n="lblRainfall">Rainfall</span>
                 <div class="rb-track"><div class="rb-fill" id="rainfallRisk" style="width:0%"></div></div>
                 <span class="rb-pct" id="rainfallPct">0%</span>
               </div>
               <div class="rb-row">
-                <span class="rb-label">Pest</span>
+                <span class="rb-label" data-i18n="lblPest">Pest</span>
                 <div class="rb-track"><div class="rb-fill" id="pestRisk" style="width:0%"></div></div>
                 <span class="rb-pct" id="pestPct">0%</span>
               </div>
               <div class="rb-row">
-                <span class="rb-label">Market</span>
+                <span class="rb-label" data-i18n="lblMarket">Market</span>
                 <div class="rb-track"><div class="rb-fill green-fill" id="marketRisk" style="width:0%"></div></div>
                 <span class="rb-pct" id="marketPct">0%</span>
               </div>
@@ -2517,7 +2497,7 @@ disease detection, market prices and timely scheme alerts for Maharashtra farmer
 
       <div class="card">
         <div class="card-head">
-          <h3>🔔 Farm Alerts</h3>
+          <h3 data-i18n="dashAlertsTitle">🔔 Farm Alerts</h3>
           <span class="tag">Today</span>
         </div>
         <div class="alerts-strip" id="alertsStrip">
@@ -2534,7 +2514,7 @@ disease detection, market prices and timely scheme alerts for Maharashtra farmer
 
     <div class="card-head">
         <div>
-            <h3>💹 Market Prices</h3>
+            <h3 data-i18n="dashMarketTitle">💹 Market Prices</h3>
             <p class="market-subtitle">
                 Live Mandi Rates Overview
             </p>
@@ -2551,7 +2531,7 @@ disease detection, market prices and timely scheme alerts for Maharashtra farmer
 
 <div class="summary-icon">🌾</div>
 
-<h5>Total Crops</h5>
+<h5 data-i18n="sumTotalCrops">Total Crops</h5>
 
 <h2>25</h2>
 
@@ -2563,7 +2543,7 @@ disease detection, market prices and timely scheme alerts for Maharashtra farmer
 
     <div class="summary-icon">💰</div>
 
-    <h5>Average Price</h5>
+    <h5 data-i18n="sumAvgPrice">Average Price</h5>
 
     <h2>₹3245</h2>
 
@@ -2575,7 +2555,7 @@ disease detection, market prices and timely scheme alerts for Maharashtra farmer
 
     <div class="summary-icon">📈</div>
 
-    <h5>Highest Price</h5>
+    <h5 data-i18n="sumHighPrice">Highest Price</h5>
 
     <h2>₹8250</h2>
 
@@ -2587,11 +2567,11 @@ disease detection, market prices and timely scheme alerts for Maharashtra farmer
 
     <div class="summary-icon">📉</div>
 
-    <h5>Lowest Price</h5>
+    <h5 data-i18n="sumLowPrice">Lowest Price</h5>
 
     <h2>₹1150</h2>
 
-    <span>Tur Dal</span>
+    <span>Pigeon Pea (Tur)</span>
 
 </div>
 </div>
@@ -2604,11 +2584,11 @@ disease detection, market prices and timely scheme alerts for Maharashtra farmer
 
                 <tr>
 
-                    <th>Crop</th>
-                    <th>Market</th>
-                    <th>Price</th>
-                    <th>Change</th>
-                    <th>Trend</th>
+                    <th data-i18n="thCrop">Crop</th>
+                    <th data-i18n="thMarket">Market</th>
+                    <th data-i18n="thPrice">Price</th>
+                    <th data-i18n="thChange">Change</th>
+                    <th data-i18n="thTrend">Trend</th>
 
                 </tr>
 
@@ -2670,7 +2650,7 @@ disease detection, market prices and timely scheme alerts for Maharashtra farmer
     <div class="card-head">
 
         <div>
-            <h3>📰 Agriculture News</h3>
+            <h3 data-i18n="dashNewsTitle">📰 Agriculture News</h3>
             <p class="news-subtitle">
                 Latest farming updates from across India
             </p>
@@ -2712,7 +2692,7 @@ disease detection, market prices and timely scheme alerts for Maharashtra farmer
 
         <h2>
 
-            AI Crop Recommendation
+            <span data-i18n="cropAiTitle">AI Crop Recommendation</span>
 
         </h2>
 
@@ -2809,110 +2789,65 @@ disease detection, market prices and timely scheme alerts for Maharashtra farmer
 </div>
         <div class="crop-form">
           <div class="form-section">
-
-<h3>🧪 Farm Information</h3>
+            <h3 data-i18n="formFarmInfo">🧪 Farm Information</h3>
 
             <div class="input-box">
-
-                <label>
-                    🗺 District
-                </label>
-
-                <select id="cropDistrict">
-
-                    <option value="">Select District</option>
-
-                    <option>Pune</option>
-                    <option>Mumbai</option>
-                    <option>Nashik</option>
-                    <option>Satara</option>
-                    <option>Kolhapur</option>
-                    <option>Sangli</option>
-                    <option>Solapur</option>
-                    <option>Ahmednagar</option>
-                    <option>Aurangabad</option>
-                    <option>Nagpur</option>
-                    <option>Amravati</option>
-                    <option>Akola</option>
-                    <option>Buldhana</option>
-                    <option>Latur</option>
-                    <option>Beed</option>
-                    <option>Osmanabad</option>
-                    <option>Nanded</option>
-                    <option>Jalgaon</option>
-                    <option>Dhule</option>
-                    <option>Nandurbar</option>
-                    <option>Ratnagiri</option>
-                    <option>Sindhudurg</option>
-
-                </select>
-
+              <label data-i18n="lblDistrict">🗺 District</label>
+              <select id="cropDistrict">
+                <option value="" data-i18n="selectDistrictPlain">Select District</option>
+                <option>Pune</option>
+                <option>Mumbai</option>
+                <option>Nashik</option>
+                <option>Satara</option>
+                <option>Kolhapur</option>
+                <option>Sangli</option>
+                <option>Solapur</option>
+                <option>Ahmednagar</option>
+                <option>Aurangabad</option>
+                <option>Nagpur</option>
+                <option>Amravati</option>
+                <option>Akola</option>
+                <option>Buldhana</option>
+                <option>Latur</option>
+                <option>Beed</option>
+                <option>Osmanabad</option>
+                <option>Nanded</option>
+                <option>Jalgaon</option>
+                <option>Dhule</option>
+                <option>Nandurbar</option>
+                <option>Ratnagiri</option>
+                <option>Sindhudurg</option>
+              </select>
             </div>
 
             <div class="input-box">
-
-                <label>
-</div>
-
-<div class="form-section">
-
-<h3>🌦 Weather Information</h3>
-                    🌧 Rainfall (mm)
-
-                </label>
-
-                <input
-                    type="number"
-                    id="cropRainfall"
-                    placeholder="Example : 850">
-
+              <label data-i18n="lblAreaAcres">🌱 Area (Acres)</label>
+              <input type="number" id="cropArea" min="0.1" step="0.1" data-i18n-placeholder="phExampleArea" placeholder="Example : 2">
             </div>
 
             <div class="input-box">
+              <label data-i18n="lblMarketPriceRs">💰 Market Price (₹)</label>
+              <input type="number" id="cropMarketPrice" min="1" data-i18n-placeholder="phExamplePrice" placeholder="Example : 2500">
+            </div>
+          </div>
 
-                <label>
+          <div class="form-section">
+            <h3 data-i18n="formWeatherInfo">🌦 Weather Information</h3>
 
-                    🌡 Temperature (°C)
-
-                </label>
-
-                <input
-                    type="number"
-                    id="cropTemperature"
-                    placeholder="Example : 28">
-
+            <div class="input-box">
+              <label data-i18n="lblRainfallMm">🌧 Rainfall (mm)</label>
+              <input type="number" id="cropRainfall" min="0" data-i18n-placeholder="phExampleRain" placeholder="Example : 850">
             </div>
 
             <div class="input-box">
-
-                <label>
-
-                    🌱 Area (Acres)
-
-                </label>
-
-                <input
-                    type="number"
-                    id="cropArea"
-                    placeholder="Example : 2">
-
+              <label data-i18n="lblTempC">🌡 Temperature (°C)</label>
+              <input type="number" id="cropTemperature" step="0.5" data-i18n-placeholder="phExampleTemp" placeholder="Example : 28">
             </div>
 
-            <div class="input-box">
-
-                <label>
-
-                    💰 Market Price (₹)
-
-                </label>
-
-                <input
-                    type="number"
-                    id="cropMarketPrice"
-                    placeholder="Example : 2500">
-
+            <div class="input-box" style="margin-top:auto;">
+              <button type="button" class="btn btn-secondary" onclick="autoFillCropWeather()" data-i18n="predAutoFillWx">🌦 Auto-Fill Live Weather</button>
             </div>
-
+          </div>
         </div>
 
         <div class="recommend-btn">
@@ -2925,7 +2860,7 @@ disease detection, market prices and timely scheme alerts for Maharashtra farmer
 
     <span class="btn-text">
 
-        Recommend Best Crop
+        <span data-i18n="btnRecommendCrop">Recommend Best Crop</span>
 
     </span>
 
@@ -2939,7 +2874,7 @@ disease detection, market prices and timely scheme alerts for Maharashtra farmer
 
         <div class="loader-circle"></div>
 
-        <h2>🤖 AI Analysing Your Farm</h2>
+        <h2 data-i18n="aiAnalyzingTitle">🤖 AI Analyzing Your Farm</h2>
 
         <p>
 
@@ -3011,7 +2946,7 @@ disease detection, market prices and timely scheme alerts for Maharashtra farmer
 
             🌦
 
-            <h4>Season</h4>
+            <h4 data-i18n="lblSeason">Season</h4>
 
             <p id="seasonText">
 
@@ -3025,7 +2960,7 @@ disease detection, market prices and timely scheme alerts for Maharashtra farmer
 
             💰
 
-            <h4>Expected Profit</h4>
+            <h4 data-i18n="lblExpectedProfit">Expected Profit</h4>
 
             <p id="profitText">
 
@@ -3039,7 +2974,7 @@ disease detection, market prices and timely scheme alerts for Maharashtra farmer
 
             📈
 
-            <h4>Demand</h4>
+            <h4 data-i18n="lblDemand">Demand</h4>
 
             <p id="demandText">
 
@@ -3055,7 +2990,7 @@ disease detection, market prices and timely scheme alerts for Maharashtra farmer
 
         <h3>
 
-            💡 AI Suggestions
+            <span data-i18n="lblAiTips">💡 AI Suggestions</span>
 
         </h3>
 
@@ -3076,10 +3011,37 @@ disease detection, market prices and timely scheme alerts for Maharashtra farmer
     </div>
 
 </div>
+    
+    <div class="dash-row one-col" id="soil-health-section">
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h3 data-i18n="soilSectionTitle">🧪 Soil Health Assessment</h3>
+            <p class="market-subtitle" data-i18n="soilSub">District nutrient profile, soil pH, organic carbon & fertilizer guidance</p>
+          </div>
+          <span class="tag green" id="soilStatusTag" data-i18n="soilTag">Soil Card</span>
+        </div>
+        <div class="card-body">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+            <strong id="soilDistrictTitle" style="color:#14532d;font-size:1.05rem;">Pune — Soil Profile</strong>
+            <span id="soilTypeBadge" style="background:#dcfce7;color:#166534;padding:5px 12px;border-radius:999px;font-weight:700;font-size:0.84rem;">--</span>
+          </div>
+          <div class="soil-grid">
+            <div class="soil-metric"><span data-i18n="soilNitrogenLbl">Nitrogen (N)</span><strong id="soilN">-- kg/ha</strong></div>
+            <div class="soil-metric"><span data-i18n="soilPhosphorusLbl">Phosphorus (P)</span><strong id="soilP">-- kg/ha</strong></div>
+            <div class="soil-metric"><span data-i18n="soilPotassiumLbl">Potassium (K)</span><strong id="soilK">-- kg/ha</strong></div>
+            <div class="soil-metric"><span data-i18n="soilPhLbl">Soil pH</span><strong id="soilPH">--</strong></div>
+            <div class="soil-metric"><span data-i18n="soilOcLbl">Organic Carbon</span><strong id="soilOC">--%</strong></div>
+          </div>
+          <div class="soil-advice-box" id="soilAdviceBox">Loading soil health assessment...</div>
+        </div>
+      </div>
+    </div>
+
     <div class="dash-row one-col" id="schemes-section">
       <div class="card">
         <div class="card-head">
-          <h3>🏛 Government Schemes for Farmers</h3>
+          <h3 data-i18n="schemesTitle">🏛 Government Schemes for Farmers</h3>
           <span class="tag green">Support</span>
         </div>
         <div class="card-body">
@@ -3493,12 +3455,107 @@ SCHEMES.forEach(s=>{
 
 window.addEventListener("DOMContentLoaded",()=>{
   document.getElementById("districtSelect").value = "Pune";
-  changeLanguage("en");
+  changeLanguage(window.AgroI18n ? window.AgroI18n.getLang() : (localStorage.getItem("farmerAssistantLang") || "en"));
   updateDashboard("Pune");
 });
 </script>
-<script src="js/firebase-config.js"></script>
-<script type="module" src="js/auth.js"></script>
+<!-- auth handled by js/api.js & js/auth.js -->
+<script src="js/i18n.js"></script>
+<script src="js/api.js"></script>
+<script src="js/auth.js"></script>
 <script src="js/nav.js"></script>
+<script src="js/agribot.js"></script>
+<script>
+
+async function loadSoilHealth(district) {
+  const target = district || document.getElementById("districtSelect")?.value || "Pune";
+  try {
+    const data = await window.AgroAPI.getSoilHealth(target);
+    document.getElementById("soilDistrictTitle").textContent = `${data.district} — ${data.soil_type}`;
+    document.getElementById("soilTypeBadge").textContent = data.status;
+    document.getElementById("soilN").textContent = `${data.nitrogen} kg/ha`;
+    document.getElementById("soilP").textContent = `${data.phosphorus} kg/ha`;
+    document.getElementById("soilK").textContent = `${data.potassium} kg/ha`;
+    document.getElementById("soilPH").textContent = String(data.ph);
+    document.getElementById("soilOC").textContent = `${data.organic_carbon}%`;
+    document.getElementById("soilAdviceBox").textContent = data.advice;
+  } catch (e) {
+    const box = document.getElementById("soilAdviceBox");
+    if (box) box.textContent = "Soil health data unavailable when backend is offline.";
+  }
+}
+const _origUpdateDashboard = typeof updateDashboard === "function" ? updateDashboard : null;
+window.updateDashboard = async function(district) {
+  if (_origUpdateDashboard) await _origUpdateDashboard(district);
+  await loadSoilHealth(district);
+};
+const LOCALIZED_NEWS = { mr: [ { title:"पीएम-किसान १९ वा हप्ता जाहीर — शेतकऱ्यांच्या खात्यात ₹२,००० जमा", desc:"देशातील पात्र शेतकरी कुटुंबांना थेट लाभ हस्तांतरण.", time:"आज" }, { title:"विदर्भ आणि मराठवाड्यात अवकाळी पावसाचा इशारा", desc:"कापणी केलेल्या पिकांची सुरक्षित साठवणूक करा.", time:"आज" }, { title:"लासलगाव बाजारात कांद्याच्या दरात वाढ — ₹२,०००/क्विंटल पार", desc:"चांगल्या दर्जाच्या कांद्याला मजबूत मागणी.", time:"काल" }, { title:"नमो शेतकरी योजना: वर्षाला अतिरिक्त ₹६,००० सहाय्य", desc:"महाराष्ट्रातील नोंदणीकृत शेतकऱ्यांना आर्थिक आधार.", time:"२ दिवसांपूर्वी" }, { title:"सोयाबीन हमीभाव ₹४,८९२ प्रति क्विंटल जाहीर", desc:"खरीप हंगामासाठी सुधारित आधारभूत किंमत लागू.", time:"३ दिवसांपूर्वी" } ], hi: [ { title:"पीएम-किसान 19वीं किस्त जारी — किसानों के खाते में ₹2,000 जमा", desc:"देश भर के पात्र किसान परिवारों को सीधा आर्थिक लाभ।", time:"आज" }, { title:"विदर्भ व मराठवाड़ा में बेमौसम बारिश की चेतावनी", desc:"कटी हुई फसलों को सुरक्षित स्थान पर रखें।", time:"आज" }, { title:"लासलगांव मंडी में प्याज के भाव में उछाल — ₹2,000/क्विंटल के पार", desc:"अच्छी गुणवत्ता वाले प्याज की मंडी में मांग।", time:"कल" }, { title:"नमो शेतकारी योजना: महाराष्ट्र किसानों को अतिरिक्त ₹6,000/वर्ष", desc:"पंजीकृत किसानों को दोहरी आर्थिक सहायता।", time:"2 दिन पहले" }, { title:"सोयाबीन MSP ₹4,892 प्रति क्विंटल घोषित", desc:"खरीफ सीजन के लिए संशोधित दरें लागू।", time:"3 दिन पहले" } ] };
+const LOCALIZED_SCHEMES = { mr: [ { icon:"🌾", title:"पीएम-किसान (PM-KISAN)", desc:"पात्र शेतकरी कुटुंबांना वर्षाला ₹६,००० थेट उत्पन्न मदत.", amount:"₹६,००० / वर्ष", link:"pmkisan.gov.in" }, { icon:"🌧️", title:"प्रधानमंत्री फसल विमा योजना", desc:"नैसर्गिक आपत्ती, कीड आणि रोगांपासून पीक विमा संरक्षण.", amount:"पूर्ण पीक मूल्य", link:"pmfby.gov.in" }, { icon:"💧", title:"पीएम कृषी सिंचन योजना", desc:"ठिबक व तुषार सिंचनावर ५५–९०% अनुदान.", amount:"५५–९०% अनुदान", link:"pmksy.gov.in" }, { icon:"🏦", title:"किसान क्रेडिट कार्ड (KCC)", desc:"शेती खर्चासाठी ४% दराने अल्पमुदतीचे कृषी कर्ज.", amount:"₹३ लाख @ ४%", link:"nabard.org" }, { icon:"📋", title:"नमो शेतकरी महासन्मान निधी", desc:"महाराष्ट्रातील पीएम-किसान लाभार्थ्यांना अतिरिक्त ₹६,०००/वर्ष.", amount:"₹६,००० / वर्ष", link:"maharashtra.gov.in" }, { icon:"🌱", title:"मृदा आरोग्य पत्रिका योजना", desc:"दर २ वर्षांनी मोफत माती तपासणी व खत सल्ला.", amount:"मोफत", link:"soilhealth.dac.gov.in" } ], hi: [ { icon:"🌾", title:"पीएम-किसान (PM-KISAN)", desc:"पात्र किसान परिवारों को 3 किस्तों में ₹6,000/वर्ष सहायता।", amount:"₹6,000 / वर्ष", link:"pmkisan.gov.in" }, { icon:"🌧️", title:"प्रधानमंत्री फसल बीमा योजना", desc:"प्राकृतिक आपदा, कीट और रोगों से फसल नुकसान का बीमा कवर।", amount:"पूर्ण फसल मूल्य", link:"pmfby.gov.in" }, { icon:"💧", title:"पीएम कृषि सिंचाई योजना", desc:"ड्रिप व स्प्रिंकलर सिंचाई पर 55–90% सब्सिडी।", amount:"55–90% सब्सिडी", link:"pmksy.gov.in" }, { icon:"🏦", title:"किसान क्रेडिट कार्ड (KCC)", desc:"कृषि कार्यों के लिए 4% ब्याज पर सस्ता ऋण।", amount:"₹3 लाख @ 4%", link:"nabard.org" }, { icon:"📋", title:"नमो शेतकारी महासम्मान निधि", desc:"महाराष्ट्र के किसानों को अतिरिक्त ₹6,000/वर्ष।", amount:"₹6,000 / वर्ष", link:"maharashtra.gov.in" }, { icon:"🌱", title:"मृदा स्वास्थ्य कार्ड योजना", desc:"हर 2 वर्ष में मुफ्त मिट्टी जांच और पोषक तत्व सलाह।", amount:"निःशुल्क", link:"soilhealth.dac.gov.in" } ] };
+function renderLocalizedLists(lang) {
+  const nl = document.getElementById("newsList"), sl = document.getElementById("schemesList");
+  const readMore = window.AgroI18n ? window.AgroI18n.t("readMore", lang) : "Read More →";
+  const applyTxt = window.AgroI18n ? window.AgroI18n.t("applyLearnMore", lang) : "Apply / Learn more →";
+  if (nl) { const items = LOCALIZED_NEWS[lang] || NEWS.map(n => ({ title: n.title, desc: "Stay updated with the latest agriculture news and farming insights.", time: n.time })); nl.innerHTML = items.map((n, i) => `<div class="news-item"><div class="news-icon">${icons[i % icons.length]}</div><div class="news-content"><div class="news-title">${n.title}</div><div class="news-desc">${n.desc}</div><div class="news-footer"><span class="news-date">${n.time}</span><a href="#newsList" class="news-link">${readMore}</a></div></div></div>`).join(""); }
+  if (sl) { const items = LOCALIZED_SCHEMES[lang] || SCHEMES; sl.innerHTML = items.map(s => `<div class="scheme-item"><div class="si-head"><div class="si-icon">${s.icon}</div><div class="si-title">${s.title}</div></div><div class="si-desc">${s.desc}</div><div class="si-foot"><span class="si-amount">${s.amount}</span><span class="si-link" onclick="window.open('https://${s.link}','_blank','noopener')">${applyTxt}</span></div></div>`).join(""); }
+}
+window.addEventListener("agro:langchange", () => { renderLocalizedLists(window.AgroI18n ? window.AgroI18n.getLang() : "en");
+  const d = document.getElementById("districtSelect")?.value || "Pune";
+  loadSoilHealth(d);
+  if (typeof updateDashboard === "function") updateDashboard(d);
+});
+
+document.addEventListener("DOMContentLoaded", () => {
+  renderLocalizedLists(window.AgroI18n ? window.AgroI18n.getLang() : "en");
+  loadSoilHealth("Pune");
+  const recBtn = document.getElementById("recommendCropBtn");
+  if (!recBtn) return;
+  recBtn.addEventListener("click", async () => {
+    const district = document.getElementById("cropDistrict")?.value;
+    const rainfall = document.getElementById("cropRainfall")?.value;
+    const temperature = document.getElementById("cropTemperature")?.value;
+    const area = document.getElementById("cropArea")?.value;
+    const marketPrice = document.getElementById("cropMarketPrice")?.value;
+
+    if (!district || !rainfall || !temperature || !area || !marketPrice) {
+      alert("Please fill in District, Rainfall, Temperature, Area, and Market Price.");
+      return;
+    }
+
+    const loadingEl = document.getElementById("cropLoading");
+    const resultEl = document.getElementById("cropResult");
+    loadingEl.style.display = "block";
+    resultEl.style.display = "none";
+    recBtn.disabled = true;
+
+    try {
+      const data = await window.AgroAPI.recommendCrop(district, rainfall, temperature, area, marketPrice);
+      const confPct = Math.round((Number(data.confidence || 0.85)) * 100);
+
+      document.getElementById("cropName").textContent = data.recommended_crop || "Soybean";
+      document.getElementById("confidenceValue").textContent = `${confPct}%`;
+      const fill = document.querySelector(".confidence-fill");
+      if (fill) fill.style.width = `${confPct}%`;
+      document.getElementById("seasonText").textContent = data.season || "Kharif";
+      document.getElementById("profitText").textContent = data.expected_profit != null
+        ? `₹${Math.round(data.expected_profit).toLocaleString("en-IN")}`
+        : "Calculated";
+      document.getElementById("demandText").textContent = data.demand || "High";
+
+      const tipsList = document.querySelector(".ai-tips ul");
+      if (tipsList && Array.isArray(data.suggestions) && data.suggestions.length) {
+        tipsList.innerHTML = data.suggestions.map(s => `<li>${s}</li>`).join("");
+      }
+
+      loadingEl.style.display = "none";
+      resultEl.style.display = "block";
+    } catch (err) {
+      loadingEl.style.display = "none";
+      alert("Crop recommendation failed: " + (err.message || "Server error"));
+    } finally {
+      recBtn.disabled = false;
+    }
+  });
+});
+</script>
 </body>
 </html>

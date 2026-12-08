@@ -198,7 +198,7 @@ var FarmerAssistant = window.FarmerAssistant || (() => {
             setTimeout(() => { window.location.href = 'disease.html'; }, 700);
         } else if (includesAny(text, ['prediction', 'predict', 'profit', 'risk', 'अंदाज', 'भविष्यवाणी', 'लाभ', 'नफा', 'जोखीम'])) {
             action = lang === 'mr' ? 'पीक अंदाज पान उघडत आहे.' : lang === 'hi' ? 'भविष्यवाणी पेज खोल रहा हूँ।' : 'Opening predictions.';
-            setTimeout(() => { window.location.href = 'predictions.html'; }, 700);
+            setTimeout(() => { window.location.href = '../prediction.html'; }, 700);
         } else if (includesAny(text, ['equipment', 'tool', 'machine', 'उपकरण', 'औजार', 'मशीन', 'साधन'])) {
             action = lang === 'mr' ? 'उपकरण शोध पान उघडत आहे.' : lang === 'hi' ? 'उपकरण खोज पेज खोल रहा हूँ।' : 'Opening equipment finder.';
             setTimeout(() => { window.location.href = 'equipment.html'; }, 700);

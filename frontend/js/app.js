@@ -2,9 +2,9 @@ let cropPriceChart;
 
 async function initPage() {
     updateAuthUI();
-    
+
     document.getElementById('authForm').addEventListener('submit', handleLogin);
-    window.addEventListener('click', function(event) {
+    window.addEventListener('click', function (event) {
         const modal = document.getElementById('loginModal');
         if (event.target === modal) {
             closeLoginModal();
@@ -160,3 +160,4 @@ async function loadSchemes() {
 }
 
 window.addEventListener('DOMContentLoaded', initPage);
+

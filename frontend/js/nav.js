@@ -24,7 +24,7 @@ document.addEventListener('DOMContentLoaded', function(){
   });
 
   // Close when a nav link is clicked (mobile)
-  navbar.querySelectorAll('.nav-links a').forEach(function(a){
+  navbar.querySelectorAll('.nav-links a, .nav-menu a').forEach(function(a){
     a.addEventListener('click', function(){ closeMenu(); });
   });
 

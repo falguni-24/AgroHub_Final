@@ -3,10 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Disease Detection - Maharashtra Agriculture</title>
+<title>Disease Detection - Agro-Hub</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=IBM+Plex+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/theme.css">
 <style>
   :root{
     --bg:#F8FBF4;
@@ -48,15 +49,15 @@
   }
   .nav-inner{
     display:flex; align-items:center; justify-content:space-between;
-    height:78px;
+    height:78px; gap:12px; flex-wrap:wrap;
   }
   .logo{
-    display:flex; align-items:center; gap:12px;
+    display:flex; align-items:center; gap:12px; text-decoration:none;
     font-family:'Fraunces', serif; font-weight:700; font-size:1.4rem;
     color:var(--forest);
   }
   .nav-links a{
-    margin:0 20px; text-decoration:none; color:var(--ink); font-weight:600;
+    margin:0 16px; text-decoration:none; color:var(--ink); font-weight:600;
     transition:all 0.3s;
   }
   .nav-links a:hover, .nav-links a.active{ color:var(--leaf); }
@@ -71,6 +72,14 @@
     color:#fff; box-shadow:0 8px 20px -6px rgba(62,156,94,0.45);
   }
   .btn-primary:hover{ transform:translateY(-3px); }
+  .btn-primary:disabled{ opacity:0.55; cursor:not-allowed; transform:none; }
+
+  .btn-outline-green{
+    background:#EDF6E8; color:var(--forest); border:1.5px solid var(--leaf);
+    border-radius:50px; padding:10px 20px; font-weight:700; cursor:pointer;
+    transition:all 0.25s ease;
+  }
+  .btn-outline-green:hover{ background:#dcfce7; }
 
   /* Hero */
   .hero{
@@ -81,7 +90,7 @@
   .hero-blob{
     position:absolute; border-radius:50%; filter:blur(50px); opacity:0.35;
   }
-  .hero-content{ position:relative; z-index:2; text-align:center; max-width:720px; margin:0 auto; }
+  .hero-content{ position:relative; z-index:2; text-align:center; max-width:740px; margin:0 auto; }
   .hero h1{
     font-family:'Fraunces', serif; font-size:3.1rem; line-height:1.1;
     color:var(--forest); margin-bottom:16px;
@@ -95,30 +104,71 @@
     border-radius:24px; padding:32px; box-shadow:var(--shadow);
     transition:all 0.4s ease;
   }
-  .card:hover{ transform:translateY(-10px); box-shadow:0 22px 45px -10px rgba(26,71,41,0.25); }
+  .card:hover{ transform:translateY(-6px); box-shadow:0 22px 45px -10px rgba(26,71,41,0.25); }
 
   .upload-area{
     border:2.5px dashed var(--leaf-light); border-radius:28px;
-    padding:50px 20px; text-align:center; background:#FAFDF6;
+    padding:42px 20px; text-align:center; background:#FAFDF6;
     transition:all 0.3s ease; cursor:pointer;
   }
-  .upload-area:hover{
+  .upload-area:hover, .upload-area.dragover{
     border-color:var(--leaf); background:#F0F9EA;
   }
 
-  .preview-box{
-    border-radius:20px; overflow:hidden; min-height:260px;
-    background:#F8FBF4; border:1px solid var(--line);
+  .camera-controls{
+    display:flex; gap:10px; flex-wrap:wrap; margin-top:14px;
   }
 
-  /* Results */
+  .preview-box{
+    border-radius:20px; overflow:hidden; min-height:280px;
+    background:#F8FBF4; border:1px solid var(--line);
+    display:flex; align-items:center; justify-content:center;
+  }
+
+  /* Results & Gauge */
   .results-card{ margin-top:30px; }
+  .gauge-wrap{ position:relative; width:150px; height:150px; }
+  .gauge-wrap svg{ width:150px; height:150px; transform:rotate(-90deg); }
+  .gauge-track{ fill:none; stroke:#E6EFE1; stroke-width:12; }
+  .gauge-fill{ fill:none; stroke:var(--leaf); stroke-width:12; stroke-linecap:round; transition:stroke-dashoffset 0.8s ease; }
+  .gauge-number{ font-weight:800; color:var(--forest); }
   .severity-pill{
-    padding:8px 20px; border-radius:50px; font-weight:700; font-size:0.88rem;
+    display:inline-block; padding:8px 20px; border-radius:50px; font-weight:700; font-size:0.88rem;
   }
   .severity-low{ background:#E6F5DD; color:#2E6B2F; }
   .severity-medium{ background:#FBEACB; color:#8A5A12; }
   .severity-high{ background:#F6DAD3; color:#9C3A26; }
+
+  .detail-grid-2{
+    display:grid; grid-template-columns:1fr 1fr; gap:20px; margin-top:22px;
+  }
+  .detail-box{
+    background:#F8FBF4; border:1px solid var(--line); border-radius:16px; padding:16px;
+  }
+  .detail-box h4{ margin:0 0 8px; color:var(--forest); }
+  .detail-box ul{ margin:0; padding-left:18px; color:#2C4A35; }
+  .reco-list{ list-style:none; padding:0; display:grid; gap:10px; }
+  .reco-list li{ display:flex; align-items:flex-start; gap:10px; color:#1A4729; }
+  .district-note{
+    margin-top:18px; padding:12px 16px; border-radius:12px;
+    background:#EDF6E8; border-left:4px solid var(--leaf); color:#1A4729; font-size:0.92rem;
+  }
+  .error-banner{
+    display:none; margin-top:12px; padding:12px 14px; border-radius:12px;
+    background:#fee2e2; color:#991b1b; border:1px solid #fecaca; font-weight:600;
+  }
+
+  .toast-container{
+    position:fixed; top:90px; right:20px; z-index:10060;
+    display:flex; flex-direction:column; gap:10px;
+  }
+  .toast{
+    background:var(--forest); color:#fff; padding:12px 18px; border-radius:12px;
+    font-weight:600; font-size:0.92rem; box-shadow:0 12px 26px rgba(0,0,0,0.2);
+    opacity:0; transform:translateY(-8px); transition:all 0.25s ease;
+  }
+  .toast.show{ opacity:1; transform:translateY(0); }
+  .toast.error{ background:#b91c1c; }
 
   footer{
     text-align:center; padding:50px 20px; color:#5C7660;
@@ -126,27 +176,39 @@
   }
 
   @media (max-width:760px){
-    .grid-2{ grid-template-columns:1fr; }
-    .hero h1{ font-size:2.6rem; }
+    .grid-2, .detail-grid-2{ grid-template-columns:1fr; }
+    .hero h1{ font-size:2.4rem; }
   }
 </style>
 </head>
 <body>
 
+<div class="toast-container" id="toastContainer"></div>
+
 <div class="navbar">
   <div class="container nav-inner">
     <a class="logo" href="index.html">
       <span>🌾</span>
-      Maharashtra Agriculture
+      <span data-i18n="brandTitle">Agro-Hub</span>
     </a>
     <nav class="nav-links">
-      <a href="index.html">Dashboard</a>
-      <a href="market.html">Market</a>
-      <a href="weather.html">Weather</a>
-      <a href="disease.html" class="active">Disease Detection</a>
-      <a href="predictions.html">Predictions</a>
+      <a href="index.html" data-i18n="navDashboard">🏠 Dashboard</a>
+      <a href="market.html" data-i18n="navMarket">📈 Market</a>
+      <a href="weather.html" data-i18n="navWeather">🌦 Weather</a>
+      <a href="disease.html" class="active" data-i18n="navDisease">🌿 Disease Detection</a>
+      <a href="../prediction.html" data-i18n="navPredictions">🔮 Predictions</a>
+      <a href="equipment.html" data-i18n="navEquipment">🛠 Equipment</a>
     </nav>
-    <button onclick="openLoginModal()" class="btn btn-primary">Login</button>
+    <div class="nav-right">
+      <select id="languageSelect" aria-label="Select Language">
+        <option value="en">🇬🇧 English</option>
+        <option value="mr">🇮🇳 मराठी</option>
+        <option value="hi">🇮🇳 हिंदी</option>
+      </select>
+      <div id="userArea">
+        <button onclick="openLoginModal()" class="btn btn-primary" data-i18n="btnLogin">👤 Login</button>
+      </div>
+    </div>
   </div>
 </div>
 
@@ -155,79 +217,98 @@
   <div class="hero-blob" style="width:280px;height:280px;background:var(--leaf-light);bottom:-100px;left:-80px;"></div>
   
   <div class="container hero-content">
-    <h1>Spot it <em>before</em> it spreads.</h1>
-    <p class="lede" style="font-size:1.15rem;color:#2C4A35;">Upload a photo of an affected leaf and get instant crop-specific diagnosis, severity & treatment plan.</p>
-    <button class="btn btn-primary" onclick="document.getElementById('imageInput').click()" style="font-size:1.1rem;padding:16px 34px;">📷 Upload Leaf Photo</button>
+    <h1 data-i18n-html="disHeroTitleHtml">Spot it <em>before</em> it spreads.</h1>
+    <p class="lede" style="font-size:1.15rem;color:#2C4A35;" data-i18n="disHeroSub">Upload a leaf photo or scan live with your camera to get ML-powered disease diagnosis, confidence score, symptoms, causes &amp; treatment plan.</p>
+    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+      <button class="btn btn-primary" onclick="document.getElementById('imageInput').click()" style="font-size:1.05rem;padding:15px 30px;" data-i18n="disBtnUpload">📷 Upload Leaf Photo</button>
+      <button class="btn btn-outline-green" onclick="startCameraScan()" style="font-size:1.05rem;padding:15px 28px;" data-i18n="disBtnCamera">🎥 Scan with Camera</button>
+    </div>
   </div>
 </div>
 
 <div class="container">
   <div class="grid-2">
     <div class="card">
-      <h3 style="font-family:'Fraunces',serif;font-size:1.5rem;color:var(--forest);">
-        🌿 Upload a leaf photo
+      <h3 style="font-family:'Fraunces',serif;font-size:1.5rem;color:var(--forest);" data-i18n="disCardTitle">
+        🌿 Upload or Capture Leaf Photo
       </h3>
       <div class="upload-area" onclick="document.getElementById('imageInput').click()" id="uploadArea">
-        <p style="font-size:1.1rem;margin-bottom:6px;">Click to upload or drag & drop</p>
-        <p style="color:#5C7660;">PNG or JPG • Max 10MB</p>
+        <p style="font-size:1.1rem;margin-bottom:6px;" data-i18n="disDropTitle">Click to upload or drag &amp; drop</p>
+        <p style="color:#5C7660;" data-i18n="disDropSub">PNG, JPG, or WEBP • Max 10MB</p>
         <p class="file-name" id="fileName" style="margin-top:12px;font-family:'IBM Plex Mono',monospace;"></p>
       </div>
       <input type="file" id="imageInput" accept="image/*" style="display:none;">
 
+      <div class="camera-controls">
+        <button type="button" class="btn-outline-green" id="openCameraBtn" onclick="startCameraScan()" data-i18n="disBtnUseCam">🎥 Use Camera</button>
+        <button type="button" class="btn btn-primary" id="capturePhotoBtn" onclick="captureCameraPhoto()" style="display:none;" data-i18n="disBtnCapture">📸 Capture Photo</button>
+        <button type="button" class="btn-outline-green" id="stopCameraBtn" onclick="stopCameraScan()" style="display:none;" data-i18n="disBtnStopCam">✖ Stop Camera</button>
+      </div>
+
       <div style="margin-top:24px;">
-        <label style="font-weight:700;color:var(--forest);display:block;margin-bottom:8px;">Crop Type</label>
+        <label style="font-weight:700;color:var(--forest);display:block;margin-bottom:8px;" data-i18n="disCropLabel">Crop / Vegetable Type</label>
         <select id="cropSelect" style="width:100%;padding:14px;border-radius:12px;border:1.5px solid var(--line);">
-          <option value="">Select crop</option>
+          <option value="" data-i18n="disSelectCrop">Select crop or vegetable</option>
           <option value="Soybean">Soybean</option>
           <option value="Cotton">Cotton</option>
           <option value="Sugarcane">Sugarcane</option>
           <option value="Onion">Onion</option>
           <option value="Tomato">Tomato</option>
+          <option value="Potato">Potato</option>
+          <option value="Brinjal">Brinjal (Eggplant)</option>
+          <option value="Okra">Okra (Lady Finger)</option>
           <option value="Wheat">Wheat</option>
           <option value="Rice">Rice</option>
           <option value="Grapes">Grapes</option>
           <option value="Pomegranate">Pomegranate</option>
-          <option value="Tur">Tur</option>
-          <option value="Chana">Chana</option>
+          <option value="Tur">Pigeon Pea (Tur)</option>
+          <option value="Chana">Chickpea (Chana)</option>
         </select>
       </div>
 
       <div style="margin-top:18px;">
-        <label style="font-weight:700;color:var(--forest);display:block;margin-bottom:8px;">District</label>
+        <label style="font-weight:700;color:var(--forest);display:block;margin-bottom:8px;" data-i18n="disDistrictLabel">District</label>
         <select id="districtSelect" style="width:100%;padding:14px;border-radius:12px;border:1.5px solid var(--line);">
-          <option value="">Select district</option>
+          <option value="" data-i18n="disSelectDistrict">Select district</option>
           <option value="Pune">Pune</option>
           <option value="Nashik">Nashik</option>
           <option value="Nagpur">Nagpur</option>
           <option value="Kolhapur">Kolhapur</option>
           <option value="Sangli">Sangli</option>
+          <option value="Satara">Satara</option>
+          <option value="Solapur">Solapur</option>
         </select>
       </div>
 
-      <button onclick="analyzeImage()" id="analyzeBtn" class="btn btn-primary" style="width:100%;margin-top:28px;" disabled>Analyze Leaf</button>
+      <button onclick="analyzeImage()" id="analyzeBtn" class="btn btn-primary" style="width:100%;margin-top:28px;" disabled data-i18n="disBtnAnalyze">Analyze Leaf</button>
     </div>
 
     <div class="card">
-      <h3 style="font-family:'Fraunces',serif;font-size:1.5rem;color:var(--forest);">Preview</h3>
+      <h3 style="font-family:'Fraunces',serif;font-size:1.5rem;color:var(--forest);" data-i18n="disPreviewTitle">Preview</h3>
       <div class="preview-box" id="previewBox">
         <div id="previewPlaceholder" style="text-align:center;color:#6E8A72;padding:40px;">
           <span style="font-size:4rem;display:block;margin-bottom:12px;">🌱</span>
-          Your leaf photo will appear here
+          <span data-i18n="disPreviewPh">Your uploaded or camera-captured leaf photo will appear here</span>
         </div>
+        <video id="cameraStream" autoplay playsinline style="display:none;width:100%;height:100%;max-height:360px;object-fit:cover;"></video>
         <img id="imagePreview" src="" alt="Leaf preview" style="display:none;width:100%;height:100%;object-fit:cover;">
       </div>
+      <div id="scanErrorBox" class="error-banner"></div>
     </div>
   </div>
 
-  <!-- Results Section (Unchanged structure) -->
+  <!-- Results Section -->
   <div id="resultsLoading" class="card results-card" style="display:none;">
     <div style="text-align:center;padding:50px;color:var(--forest);">
-      <p>Scanning leaf for symptoms...</p>
+      <p data-i18n="disScanning">Analyzing leaf image with Python OpenCV + Random Forest classifier...</p>
     </div>
   </div>
 
   <div id="resultsContent" class="card results-card" style="display:none;">
-    <h3 style="margin-bottom:20px;">Analysis Results</h3>
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:20px;">
+      <h3 style="margin:0;" data-i18n="disResTitle">Analysis Results</h3>
+      <button type="button" class="btn-outline-green" onclick="resetScan()" data-i18n="disBtnScanAnother">🔄 Scan Another Leaf</button>
+    </div>
     <div class="results-grid" style="display:grid;grid-template-columns:auto 1fr;gap:40px;align-items:center;">
       <div class="gauge-wrap">
         <svg viewBox="0 0 150 150">
@@ -236,436 +317,342 @@
         </svg>
         <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;">
           <span class="gauge-number" id="confidenceValue" style="font-size:2.2rem;">--</span>
-          <span style="font-size:0.8rem;color:#5C7660;">% MATCH</span>
+          <span style="font-size:0.75rem;color:#5C7660;" data-i18n="disConfLabel">% CONFIDENCE</span>
         </div>
       </div>
       <div>
-        <p class="diagnosis-name" id="diseaseResult" style="font-size:1.8rem;margin-bottom:8px;"></p>
-        <span class="severity-pill" id="severityResult"></span>
-        <div style="margin-top:20px;">
-          <strong>Treatment:</strong>
-          <p id="treatmentResult" style="margin-top:8px;"></p>
+        <p class="diagnosis-name" id="diseaseResult" style="font-size:1.8rem;margin-bottom:8px;font-weight:800;color:var(--forest);"></p>
+        <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+          <span class="severity-pill" id="severityResult"></span>
+          <span id="affectedPctBadge" style="font-size:0.86rem;font-weight:700;color:#4B7A5E;"></span>
+          <span id="modelNameBadge" style="font-size:0.8rem;color:#5C7660;"></span>
+        </div>
+        <div style="margin-top:18px;">
+          <strong data-i18n="disTreatmentLabel">Treatment:</strong>
+          <p id="treatmentResult" style="margin-top:6px;"></p>
         </div>
       </div>
     </div>
 
-    <hr style="margin:30px 0;border:none;border-top:1px solid var(--line);">
-    <h4 style="color:var(--forest);">Detailed Recommendations</h4>
+    <div class="detail-grid-2">
+      <div class="detail-box">
+        <h4 data-i18n="disSymptomsTitle">🔍 Symptoms</h4>
+        <ul id="symptomsList"></ul>
+      </div>
+      <div class="detail-box">
+        <h4 data-i18n="disCausesTitle">🧬 Causes</h4>
+        <ul id="causesList"></ul>
+      </div>
+    </div>
+
+    <hr style="margin:26px 0;border:none;border-top:1px solid var(--line);">
+    <h4 style="color:var(--forest);" data-i18n="disRecsTitle">Detailed Recommendations</h4>
     <ul class="reco-list" id="recommendationsList" style="margin-top:16px;"></ul>
+    <div id="districtNote" class="district-note" style="display:none;"></div>
   </div>
 </div>
 
-<footer>
-  © 2026 Maharashtra Agriculture • Smart Farming Portal
+<footer data-i18n="footerText">
+  © 2026 Agro-Hub Maharashtra Agriculture — Supporting Farmers with Real-time Data & Intelligence
 </footer>
 
-<!-- All your original scripts remain exactly the same -->
-<script>
-  (function(){
-
-  /* ---------------- Disease knowledge base ---------------- */
-  /* profile values approximate the expected share of green / yellow / brown / dark
-     pixels in a photo showing that condition. Used to match against the photo
-     the farmer uploads. */
-  var diseaseDB = {
-    Soybean: [
-      {name:"Yellow Mosaic Virus", profile:{green:.35,yellow:.50,brown:.10,dark:.05}, severity:"Medium",
-        treatment:"Remove and destroy infected plants early, and control whitefly vectors with neem-based or recommended insecticide sprays every 10-12 days.",
-        recommendations:["Use yellow-mosaic-resistant varieties next season","Rogue out infected plants before pod stage","Manage whitefly populations along field borders","Avoid late sowing, which raises vector pressure"]},
-      {name:"Bacterial Pustule", profile:{green:.50,yellow:.15,brown:.20,dark:.15}, severity:"Medium",
-        treatment:"Apply a copper oxychloride spray as soon as pustules appear and repeat after 10 days if humid weather continues.",
-        recommendations:["Rotate with a non-host crop such as maize or jowar","Avoid late-day overhead irrigation","Sow only certified, disease-free seed","Clear crop residue after harvest"]},
-      {name:"Frogeye Leaf Spot", profile:{green:.50,yellow:.10,brown:.15,dark:.25}, severity:"High",
-        treatment:"Apply a strobilurin or triazole fungicide at the first sign of spots, focusing on dense canopy areas.",
-        recommendations:["Widen row spacing to improve airflow","Destroy crop residue after harvest","Avoid field work while leaves are wet","Scout weekly through the flowering stage"]}
-    ],
-    Cotton: [
-      {name:"Bacterial Blight", profile:{green:.45,yellow:.15,brown:.25,dark:.15}, severity:"High",
-        treatment:"Spray streptocycline with copper oxychloride at first symptoms, and avoid working the field while it is wet.",
-        recommendations:["Use acid-delinted, certified seed","Rotate with non-cotton crops for a season","Remove and burn infected plant debris","Avoid excess nitrogen, which favors the disease"]},
-      {name:"Leaf Curl Virus", profile:{green:.40,yellow:.45,brown:.10,dark:.05}, severity:"Medium",
-        treatment:"Control the whitefly vector with recommended insecticides and remove severely curled, stunted plants.",
-        recommendations:["Plant tolerant hybrids where available","Keep field borders free of weed hosts","Use yellow sticky traps to monitor whitefly","Avoid overlapping sowing dates with neighboring fields"]},
-      {name:"Grey Mildew", profile:{green:.50,yellow:.20,brown:.20,dark:.10}, severity:"Medium",
-        treatment:"Apply a sulfur-based or systemic fungicide spray and improve canopy ventilation by managing plant spacing.",
-        recommendations:["Avoid excess humidity from over-irrigation","Remove lower infected leaves","Rotate fungicide groups to prevent resistance","Monitor closely during cool, humid spells"]}
-    ],
-    Sugarcane: [
-      {name:"Red Rot", profile:{green:.35,yellow:.35,brown:.25,dark:.05}, severity:"High",
-        treatment:"Rogue out and destroy infected clumps immediately, and avoid using setts from affected fields for planting.",
-        recommendations:["Plant only certified, disease-free setts","Treat setts with a fungicide dip before planting","Rotate with a non-host crop where infection is heavy","Improve field drainage to reduce waterlogging"]},
-      {name:"Smut", profile:{green:.50,yellow:.10,brown:.10,dark:.30}, severity:"High",
-        treatment:"Remove and burn whip-like smut shoots before they rupture, and avoid ratooning badly affected fields.",
-        recommendations:["Use smut-resistant varieties for replanting","Hot-water-treat setts before sowing","Destroy crop residue after harvest","Avoid moisture stress, which increases susceptibility"]},
-      {name:"Rust", profile:{green:.45,yellow:.20,brown:.30,dark:.05}, severity:"Medium",
-        treatment:"Apply a triazole fungicide spray if pustules are spreading rapidly across the field.",
-        recommendations:["Avoid excess nitrogen application","Improve drainage to reduce leaf moisture","Choose rust-tolerant varieties next planting","Monitor closely during humid, overcast weather"]}
-    ],
-    Onion: [
-      {name:"Purple Blotch", profile:{green:.45,yellow:.20,brown:.30,dark:.05}, severity:"Medium",
-        treatment:"Spray mancozeb or a chlorothalonil-based fungicide at 7-10 day intervals once lesions appear.",
-        recommendations:["Avoid overhead irrigation in the evening","Maintain wider plant spacing for airflow","Remove and destroy infected leaves","Rotate with a non-allium crop"]},
-      {name:"Stemphylium Blight", profile:{green:.40,yellow:.35,brown:.20,dark:.05}, severity:"Medium",
-        treatment:"Apply a protectant fungicide early, and avoid moisture stress that weakens leaf tissue.",
-        recommendations:["Irrigate at the base rather than overhead","Avoid planting in poorly drained soil","Remove volunteer onion plants nearby","Use balanced potassium fertilization"]},
-      {name:"Downy Mildew", profile:{green:.45,yellow:.40,brown:.10,dark:.05}, severity:"Low",
-        treatment:"Apply a systemic fungicide at the first pale patches and improve airflow between rows.",
-        recommendations:["Avoid dense planting in humid pockets","Remove infected leaves promptly","Irrigate in the morning so foliage dries by evening","Use disease-free transplants"]}
-    ],
-    Tomato: [
-      {name:"Early Blight", profile:{green:.45,yellow:.15,brown:.20,dark:.20}, severity:"Medium",
-        treatment:"Spray chlorothalonil or mancozeb at the first concentric spots and remove lower infected leaves.",
-        recommendations:["Mulch to reduce soil splash onto leaves","Stake plants for better airflow","Avoid overhead watering late in the day","Rotate with a non-solanaceous crop"]},
-      {name:"Late Blight", profile:{green:.35,yellow:.10,brown:.30,dark:.25}, severity:"High",
-        treatment:"Apply a copper-based or systemic fungicide immediately and remove affected plants to limit spread.",
-        recommendations:["Improve drainage to avoid waterlogged soil","Avoid working the field in wet weather","Destroy infected debris, do not compost it","Space plants for faster leaf drying"]},
-      {name:"Leaf Curl Virus", profile:{green:.40,yellow:.50,brown:.05,dark:.05}, severity:"Medium",
-        treatment:"Control the whitefly vector with recommended insecticide and rogue out severely affected plants.",
-        recommendations:["Use virus-tolerant varieties where available","Keep nursery beds covered with insect-proof netting","Remove weed hosts around field edges","Avoid planting near older, infected tomato fields"]}
-    ],
-    Wheat: [
-      {name:"Yellow Rust", profile:{green:.40,yellow:.50,brown:.05,dark:.05}, severity:"Medium",
-        treatment:"Spray a triazole fungicide as soon as yellow stripes appear, particularly in cooler, humid weather.",
-        recommendations:["Choose rust-resistant varieties for next sowing","Avoid excess nitrogen early in the season","Monitor fields closely after cool, wet spells","Sow at recommended dates to avoid peak rust periods"]},
-      {name:"Loose Smut", profile:{green:.50,yellow:.10,brown:.10,dark:.30}, severity:"High",
-        treatment:"There is no in-season cure; treat seed with a systemic fungicide before the next sowing.",
-        recommendations:["Use certified, smut-free seed","Hot-water or fungicide seed treatment before sowing","Rogue out and remove smutted heads before they shed spores","Avoid saving seed from infected fields"]},
-      {name:"Powdery Mildew", profile:{green:.55,yellow:.15,brown:.20,dark:.10}, severity:"Low",
-        treatment:"Apply a sulfur-based fungicide at early white powdery patches on lower leaves.",
-        recommendations:["Avoid dense sowing that limits airflow","Avoid excess nitrogen application","Choose tolerant varieties where available","Monitor closely during cool, cloudy weather"]}
-    ],
-    Rice: [
-      {name:"Blast", profile:{green:.40,yellow:.15,brown:.25,dark:.20}, severity:"High",
-        treatment:"Apply a tricyclazole-based fungicide at the first spindle-shaped lesions and avoid excess nitrogen.",
-        recommendations:["Use blast-resistant varieties where available","Avoid water stress during the vegetative stage","Apply nitrogen in split doses, not all at once","Maintain field bunds to manage water depth"]},
-      {name:"Bacterial Leaf Blight", profile:{green:.35,yellow:.45,brown:.15,dark:.05}, severity:"High",
-        treatment:"Drain standing water where possible and apply a copper-based bactericide at early streaking.",
-        recommendations:["Avoid clipping seedling tips during transplanting","Use balanced, split nitrogen application","Avoid continuous flooding during early growth","Rotate fields with a non-host crop where severe"]},
-      {name:"Brown Spot", profile:{green:.50,yellow:.15,brown:.25,dark:.10}, severity:"Medium",
-        treatment:"Apply mancozeb or a propiconazole-based fungicide and correct any potassium deficiency in the soil.",
-        recommendations:["Use balanced NPK with adequate potassium","Avoid water stress at panicle stage","Use disease-free, treated seed","Improve field drainage after heavy rain"]}
-    ],
-    Grapes: [
-      {name:"Downy Mildew", profile:{green:.45,yellow:.35,brown:.15,dark:.05}, severity:"Medium",
-        treatment:"Apply a copper or metalaxyl-based fungicide promptly, especially before forecast rain.",
-        recommendations:["Improve canopy ventilation through pruning","Avoid irrigation that wets the foliage","Remove and destroy infected leaves and shoots","Spray preventively ahead of humid weather"]},
-      {name:"Powdery Mildew", profile:{green:.55,yellow:.15,brown:.20,dark:.10}, severity:"Low",
-        treatment:"Apply a sulfur-based spray at the first powdery patches on leaves or berries.",
-        recommendations:["Maintain open canopy through regular pruning","Avoid excess nitrogen, which favors soft growth","Monitor closely during warm, dry spells","Rotate fungicide classes to avoid resistance"]},
-      {name:"Anthracnose", profile:{green:.40,yellow:.10,brown:.20,dark:.30}, severity:"High",
-        treatment:"Prune out and destroy infected shoots, and apply a protectant fungicide before the rainy season.",
-        recommendations:["Avoid overhead irrigation during fruiting","Remove infected canes during winter pruning","Use disease-free planting material","Improve drainage around the vine base"]}
-    ],
-    Pomegranate: [
-      {name:"Bacterial Blight (Oily Spot)", profile:{green:.40,yellow:.15,brown:.20,dark:.25}, severity:"High",
-        treatment:"Spray a copper-based bactericide and prune out infected twigs to reduce the source of infection.",
-        recommendations:["Avoid overhead irrigation during humid months","Disinfect pruning tools between plants","Remove fallen infected leaves and fruit","Avoid planting too densely"]},
-      {name:"Cercospora Leaf Spot", profile:{green:.45,yellow:.25,brown:.25,dark:.05}, severity:"Medium",
-        treatment:"Apply a mancozeb-based fungicide at the first brown spots with yellow halos.",
-        recommendations:["Improve airflow with regular canopy pruning","Remove and destroy fallen infected leaves","Avoid water stress, which weakens leaf defenses","Maintain balanced micronutrient fertilization"]},
-      {name:"Wilt", profile:{green:.30,yellow:.45,brown:.20,dark:.05}, severity:"High",
-        treatment:"Remove and destroy severely wilted plants, and avoid replanting pomegranate in the same spot immediately.",
-        recommendations:["Improve soil drainage around the root zone","Avoid waterlogging, especially after rain","Use wilt-tolerant rootstock where available","Solarize soil before replanting in affected patches"]}
-    ],
-    Tur: [
-      {name:"Fusarium Wilt", profile:{green:.35,yellow:.45,brown:.15,dark:.05}, severity:"High",
-        treatment:"Remove and destroy wilted plants, and avoid replanting tur in heavily infected soil for a season.",
-        recommendations:["Use wilt-resistant varieties for next sowing","Rotate with cereals such as jowar or maize","Improve drainage to avoid waterlogged soil","Treat seed with a biofungicide before sowing"]},
-      {name:"Sterility Mosaic", profile:{green:.45,yellow:.40,brown:.10,dark:.05}, severity:"Medium",
-        treatment:"Rogue out and remove mosaic-affected plants early, and control the mite vector with recommended sprays.",
-        recommendations:["Use sterility-mosaic-tolerant varieties","Avoid sowing close to older, infected tur fields","Maintain field sanitation after harvest","Monitor for mite activity during dry spells"]},
-      {name:"Leaf Spot", profile:{green:.50,yellow:.15,brown:.25,dark:.10}, severity:"Medium",
-        treatment:"Apply a mancozeb-based fungicide spray once circular brown spots are visible on lower leaves.",
-        recommendations:["Avoid dense sowing that limits airflow","Remove infected crop debris after harvest","Rotate with a non-host crop where recurring","Maintain balanced potassium fertilization"]}
-    ],
-    Chana: [
-      {name:"Fusarium Wilt", profile:{green:.35,yellow:.45,brown:.15,dark:.05}, severity:"High",
-        treatment:"Remove and destroy wilted plants promptly, and avoid sowing chana again in heavily infected plots.",
-        recommendations:["Use wilt-resistant varieties for next sowing","Treat seed with a biofungicide before sowing","Rotate with cereals for at least one season","Avoid waterlogging around the root zone"]},
-      {name:"Ascochyta Blight", profile:{green:.40,yellow:.15,brown:.20,dark:.25}, severity:"High",
-        treatment:"Apply a chlorothalonil or mancozeb spray at the first dark lesions on stems or leaves.",
-        recommendations:["Use certified, disease-free seed","Avoid sowing in fields with infected residue","Maintain wider row spacing for airflow","Avoid working fields while plants are wet"]},
-      {name:"Botrytis Grey Mould", profile:{green:.50,yellow:.15,brown:.20,dark:.15}, severity:"Medium",
-        treatment:"Improve airflow by thinning dense growth and apply a protectant fungicide in humid weather.",
-        recommendations:["Avoid excess nitrogen, which thickens canopy","Avoid overhead irrigation in cool weather","Remove and destroy heavily moulded plants","Monitor closely during cloudy, humid spells"]}
-    ]
-  };
-
-  var healthyTemplate = {
-    name:"No Disease Detected", severity:"Low",
-    profile:{green:.80,yellow:.05,brown:.05,dark:.05},
-    treatment:"The leaf looks healthy. Continue regular monitoring and a balanced fertilization schedule.",
-    recommendations:["Scout the field weekly for early symptoms","Maintain a balanced NPK and micronutrient schedule","Ensure proper field drainage","Watch closely around weather changes"]
-  };
-
-  var districtAdvisory = {
-    Pune:"Pune", Nashik:"Nashik", Nagpur:"Nagpur", Kolhapur:"Kolhapur", Sangli:"Sangli"
-  };
-
-  /* ---------------- State ---------------- */
-  var uploadedImage = null;
-  var loggedInEmail = null;
-
-  var imageInput = document.getElementById('imageInput');
-  var uploadArea = document.getElementById('uploadArea');
-  var cropSelect = document.getElementById('cropSelect');
-  var analyzeBtn = document.getElementById('analyzeBtn');
-  var imagePreview = document.getElementById('imagePreview');
-  var previewPlaceholder = document.getElementById('previewPlaceholder');
-  var fileNameEl = document.getElementById('fileName');
-
-  function showToast(message, type){
-    var container = document.getElementById('toastContainer');
-    var toast = document.createElement('div');
-    toast.className = 'toast' + (type === 'error' ? ' error' : '');
-    toast.textContent = message;
-    container.appendChild(toast);
-    requestAnimationFrame(function(){ toast.classList.add('show'); });
-    setTimeout(function(){
-      toast.classList.remove('show');
-      setTimeout(function(){ toast.remove(); }, 300);
-    }, 3200);
-  }
-
-  function updateAnalyzeButton(){
-    analyzeBtn.disabled = !(uploadedImage && cropSelect.value);
-  }
-
-  function handleFile(file){
-    if (!file) return;
-    if (!file.type.startsWith('image/')){
-      showToast('Please choose an image file.', 'error');
-      return;
-    }
-    var reader = new FileReader();
-    reader.onload = function(e){
-      uploadedImage = new Image();
-      uploadedImage.onload = function(){
-        imagePreview.src = e.target.result;
-        imagePreview.style.display = 'block';
-        previewPlaceholder.style.display = 'none';
-        fileNameEl.textContent = file.name;
-        updateAnalyzeButton();
-      };
-      uploadedImage.src = e.target.result;
-    };
-    reader.readAsDataURL(file);
-  }
-
-  imageInput.addEventListener('change', function(){
-    handleFile(imageInput.files[0]);
-  });
-  cropSelect.addEventListener('change', updateAnalyzeButton);
-
-  uploadArea.addEventListener('dragover', function(e){
-    e.preventDefault();
-    uploadArea.classList.add('dragover');
-  });
-  uploadArea.addEventListener('dragleave', function(){
-    uploadArea.classList.remove('dragover');
-  });
-  uploadArea.addEventListener('drop', function(e){
-    e.preventDefault();
-    uploadArea.classList.remove('dragover');
-    if (e.dataTransfer.files && e.dataTransfer.files[0]){
-      handleFile(e.dataTransfer.files[0]);
-    }
-  });
-
-  /* ---------------- Image analysis ---------------- */
-  function analyzeImageColors(img){
-    var size = 96;
-    var canvas = document.createElement('canvas');
-    canvas.width = size; canvas.height = size;
-    var ctx = canvas.getContext('2d');
-    ctx.drawImage(img, 0, 0, size, size);
-    var data = ctx.getImageData(0, 0, size, size).data;
-    var green = 0, yellow = 0, brown = 0, dark = 0, total = 0;
-
-    for (var i = 0; i < data.length; i += 4){
-      var r = data[i], g = data[i+1], b = data[i+2];
-      var brightness = (r + g + b) / 3;
-      total++;
-
-      if (brightness < 55){ dark++; continue; }
-      if (g >= r && g >= b && g > 70){ green++; continue; }
-      if (r > 95 && g > 75 && b < 95 && Math.abs(r - g) < 65){
-        if (brightness > 115) yellow++; else brown++;
-        continue;
-      }
-      if (r > g && r > b){ brown++; } else { green++; }
-    }
-
-    return {
-      green: green / total,
-      yellow: yellow / total,
-      brown: brown / total,
-      dark: dark / total
-    };
-  }
-
-  function pickDiagnosis(crop, colors){
-    var candidates = (diseaseDB[crop] || []).concat([healthyTemplate]);
-    var best = null, bestDist = Infinity;
-    candidates.forEach(function(d){
-      var dist = Math.sqrt(
-        Math.pow(colors.green - d.profile.green, 2) +
-        Math.pow(colors.yellow - d.profile.yellow, 2) +
-        Math.pow(colors.brown - d.profile.brown, 2) +
-        Math.pow(colors.dark - d.profile.dark, 2)
-      );
-      if (dist < bestDist){ bestDist = dist; best = d; }
-    });
-    var confidence = Math.max(58, Math.min(97, Math.round(100 - bestDist * 140)));
-    return { disease: best, confidence: confidence };
-  }
-
-  /* ---------------- Render results ---------------- */
-  var GAUGE_R = 58;
-  var GAUGE_CIRC = 2 * Math.PI * GAUGE_R;
-  var gaugeFill = document.getElementById('gaugeFill');
-  gaugeFill.style.strokeDasharray = GAUGE_CIRC;
-  gaugeFill.style.strokeDashoffset = GAUGE_CIRC;
-
-  function severityClass(sev){
-    if (sev === 'High') return 'severity-high';
-    if (sev === 'Medium') return 'severity-medium';
-    return 'severity-low';
-  }
-  function severityColor(sev){
-    if (sev === 'High') return 'var(--terracotta)';
-    if (sev === 'Medium') return 'var(--amber)';
-    return 'var(--leaf)';
-  }
-
-  function renderResults(result, crop, district){
-    var disease = result.disease;
-    document.getElementById('diseaseResult').textContent = disease.name;
-    document.getElementById('treatmentResult').textContent = disease.treatment;
-
-    var sevEl = document.getElementById('severityResult');
-    sevEl.textContent = disease.severity + ' severity';
-    sevEl.className = 'severity-pill ' + severityClass(disease.severity);
-
-    var list = document.getElementById('recommendationsList');
-    list.innerHTML = '';
-    disease.recommendations.forEach(function(rec){
-      var li = document.createElement('li');
-      li.innerHTML = '<svg class="icon-leaf" viewBox="0 0 24 24" aria-hidden="true"><path class="body" d="M12 21C12 21 4 16 4 9C4 5 7 2 12 2C17 2 20 5 20 9C20 16 12 21 12 21Z"/><path class="vein" d="M12 4 L12 19"/></svg><span></span>';
-      li.querySelector('span').textContent = rec;
-      list.appendChild(li);
-    });
-
-    var noteEl = document.getElementById('districtNote');
-    if (district){
-      noteEl.style.display = 'block';
-      noteEl.textContent = 'Similar symptoms on ' + crop.toLowerCase() + ' have been seen in comparable conditions around ' + district + ' district this season. Share a photo with your local Krishi Vigyan Kendra (KVK) to confirm before treating.';
-    } else {
-      noteEl.style.display = 'none';
-    }
-
-    document.getElementById('confidenceValue').textContent = result.confidence;
-    gaugeFill.style.stroke = severityColor(disease.severity);
-    gaugeFill.style.strokeDashoffset = GAUGE_CIRC;
-    requestAnimationFrame(function(){
-      requestAnimationFrame(function(){
-        gaugeFill.style.strokeDashoffset = GAUGE_CIRC * (1 - result.confidence / 100);
-      });
-    });
-  }
-
-  window.analyzeImage = function(){
-    var crop = cropSelect.value;
-    var district = document.getElementById('districtSelect').value;
-    if (!uploadedImage || !crop){
-      showToast('Please add a photo and select a crop first.', 'error');
-      return;
-    }
-
-    document.getElementById('resultsContent').style.display = 'none';
-    document.getElementById('resultsLoading').style.display = 'block';
-    document.getElementById('resultsLoading').scrollIntoView({ behavior:'smooth', block:'center' });
-
-    setTimeout(function(){
-      var colors = analyzeImageColors(uploadedImage);
-      var result = pickDiagnosis(crop, colors);
-      renderResults(result, crop, district);
-      document.getElementById('resultsLoading').style.display = 'none';
-      document.getElementById('resultsContent').style.display = 'block';
-    }, 900);
-  };
-
-  window.resetScan = function(){
-    uploadedImage = null;
-    imageInput.value = '';
-    imagePreview.style.display = 'none';
-    previewPlaceholder.style.display = 'block';
-    fileNameEl.textContent = '';
-    cropSelect.value = '';
-    document.getElementById('districtSelect').value = '';
-    updateAnalyzeButton();
-    document.getElementById('resultsContent').style.display = 'none';
-    document.getElementById('resultsLoading').style.display = 'none';
-    window.scrollTo({ top:0, behavior:'smooth' });
-  };
-
-  /* ---------------- Auth (replaced by Firebase) ---------------- */
-  // This app now uses Firebase Google Sign-In. To configure, copy
-  // js/firebase-config.example.js -> js/firebase-config.js and fill values.
-  // auth.js will expose `openLoginModal()` and `logout()` and manage the UI.
-  try{
-    // safely remove demo listeners if present
-    var demoForm = document.getElementById('authForm');
-    if(demoForm && demoForm._demoListener){ demoForm.removeEventListener('submit', demoForm._demoListener); }
-  }catch(e){}
-
-})();
-</script>
-<script src="js/firebase-config.js"></script>
-<script type="module" src="js/auth.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/api.js"></script>
+<script src="js/auth.js"></script>
 <script src="js/nav.js"></script>
-
+<script src="js/agribot.js"></script>
 <script>
-// Progressive reveal + small UI animations
-(function(){
-  const sel = '.card, .hero-content, .preview-box, .results-card, .stat-pill';
-  const els = Array.from(document.querySelectorAll(sel));
-  els.forEach(el=>{ el.classList.add('reveal-init'); });
+  (function () {
+    let selectedBase64 = null;
+    let activeStream = null;
 
-  const io = new IntersectionObserver((entries)=>{
-    entries.forEach(entry=>{
-      if(entry.isIntersecting){
-        entry.target.classList.add('reveal-show');
-        io.unobserve(entry.target);
+    const imageInput = document.getElementById('imageInput');
+    const uploadArea = document.getElementById('uploadArea');
+    const cropSelect = document.getElementById('cropSelect');
+    const analyzeBtn = document.getElementById('analyzeBtn');
+    const imagePreview = document.getElementById('imagePreview');
+    const cameraStream = document.getElementById('cameraStream');
+    const previewPlaceholder = document.getElementById('previewPlaceholder');
+    const fileNameEl = document.getElementById('fileName');
+    const scanErrorBox = document.getElementById('scanErrorBox');
+
+    const GAUGE_R = 58;
+    const GAUGE_CIRC = 2 * Math.PI * GAUGE_R;
+    const gaugeFill = document.getElementById('gaugeFill');
+    gaugeFill.style.strokeDasharray = GAUGE_CIRC;
+    gaugeFill.style.strokeDashoffset = GAUGE_CIRC;
+
+    function showToast(message, type) {
+      const container = document.getElementById('toastContainer');
+      const toast = document.createElement('div');
+      toast.className = 'toast' + (type === 'error' ? ' error' : '');
+      toast.textContent = message;
+      container.appendChild(toast);
+      requestAnimationFrame(() => toast.classList.add('show'));
+      setTimeout(() => {
+        toast.classList.remove('show');
+        setTimeout(() => toast.remove(), 300);
+      }, 3400);
+    }
+
+    function showScanError(msg) {
+      if (!msg) {
+        scanErrorBox.style.display = 'none';
+        scanErrorBox.textContent = '';
+        return;
+      }
+      scanErrorBox.style.display = 'block';
+      scanErrorBox.textContent = msg;
+    }
+
+    function updateAnalyzeButton() {
+      analyzeBtn.disabled = !(selectedBase64 && cropSelect.value);
+    }
+
+    function setPreviewDataUrl(dataUrl, label) {
+      selectedBase64 = dataUrl.includes(',') ? dataUrl.split(',')[1] : dataUrl;
+      imagePreview.src = dataUrl;
+      imagePreview.style.display = 'block';
+      cameraStream.style.display = 'none';
+      previewPlaceholder.style.display = 'none';
+      fileNameEl.textContent = label || 'Leaf photo ready';
+      showScanError('');
+      updateAnalyzeButton();
+    }
+
+    function tr(key, fallback) {
+      return window.AgroI18n ? window.AgroI18n.t(key) : (fallback || key);
+    }
+
+    function handleFile(file) {
+      if (!file) return;
+      if (!file.type || !file.type.startsWith('image/')) {
+        const msg = tr('disErrType', 'Invalid file type. Please select a JPG, PNG, or WEBP leaf image.');
+        showToast(msg, 'error');
+        showScanError(msg);
+        return;
+      }
+      if (file.size > 10 * 1024 * 1024) {
+        const msg = tr('disErrSize', 'Image exceeds 10MB limit. Please choose a smaller image.');
+        showToast(msg, 'error');
+        showScanError(msg);
+        return;
+      }
+
+      stopCameraScan();
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        const img = new Image();
+        img.onload = function () {
+          setPreviewDataUrl(e.target.result, file.name);
+        };
+        img.onerror = function () {
+          const msg = 'Could not decode this image file. Please select a valid leaf photo.';
+          showToast(msg, 'error');
+          showScanError(msg);
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    imageInput.addEventListener('change', () => handleFile(imageInput.files[0]));
+    cropSelect.addEventListener('change', updateAnalyzeButton);
+
+    uploadArea.addEventListener('dragover', (e) => {
+      e.preventDefault();
+      uploadArea.classList.add('dragover');
+    });
+    uploadArea.addEventListener('dragleave', () => uploadArea.classList.remove('dragover'));
+    uploadArea.addEventListener('drop', (e) => {
+      e.preventDefault();
+      uploadArea.classList.remove('dragover');
+      if (e.dataTransfer.files && e.dataTransfer.files[0]) {
+        handleFile(e.dataTransfer.files[0]);
       }
     });
-  }, { threshold: 0.12 });
 
-  els.forEach(e=> io.observe(e));
+    window.startCameraScan = async function () {
+      showScanError('');
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        const msg = 'Camera access is not supported in this browser or context. Please upload a leaf photo instead.';
+        showToast(msg, 'error');
+        showScanError(msg);
+        return;
+      }
+      try {
+        activeStream = await navigator.mediaDevices.getUserMedia({
+          video: { facingMode: 'environment' },
+          audio: false,
+        });
+        cameraStream.srcObject = activeStream;
+        cameraStream.style.display = 'block';
+        imagePreview.style.display = 'none';
+        previewPlaceholder.style.display = 'none';
+        document.getElementById('capturePhotoBtn').style.display = 'inline-block';
+        document.getElementById('stopCameraBtn').style.display = 'inline-block';
+        document.getElementById('openCameraBtn').style.display = 'none';
+        showToast('Camera started. Point at a leaf and click Capture Photo.');
+      } catch (err) {
+        const msg = 'Could not access camera (' + (err.message || 'permission denied') + '). You can still upload a photo.';
+        showToast(msg, 'error');
+        showScanError(msg);
+      }
+    };
 
-  // animate stat pills numbers
-  const statEls = document.querySelectorAll('.stat-pill b');
-  statEls.forEach(el=>{
-    const target = parseInt(el.textContent,10) || 0;
-    el.textContent = '0';
-    let v=0; const dur=900; const step = Math.max(1, Math.round(target/(dur/30)));
-    const t = setInterval(()=>{ v+=step; if(v>=target){ el.textContent=String(target); clearInterval(t); } else el.textContent=String(v); }, 30);
-  });
+    window.stopCameraScan = function () {
+      if (activeStream) {
+        activeStream.getTracks().forEach((t) => t.stop());
+        activeStream = null;
+      }
+      cameraStream.srcObject = null;
+      cameraStream.style.display = 'none';
+      document.getElementById('capturePhotoBtn').style.display = 'none';
+      document.getElementById('stopCameraBtn').style.display = 'none';
+      document.getElementById('openCameraBtn').style.display = 'inline-block';
+      if (!selectedBase64) previewPlaceholder.style.display = 'block';
+    };
 
-  // when results shown, add pop and ensure gauge animates (gauge handled elsewhere)
-  const resultsContent = document.getElementById('resultsContent');
-  const ro = new MutationObserver(()=>{
-    if(resultsContent && resultsContent.style.display !== 'none'){
-      resultsContent.classList.add('pop');
-      setTimeout(()=> resultsContent.classList.remove('pop'), 900);
+    window.captureCameraPhoto = function () {
+      if (!activeStream || !cameraStream.videoWidth) {
+        showToast('Camera feed is not ready yet.', 'error');
+        return;
+      }
+      const canvas = document.createElement('canvas');
+      canvas.width = cameraStream.videoWidth;
+      canvas.height = cameraStream.videoHeight;
+      canvas.getContext('2d').drawImage(cameraStream, 0, 0);
+      const dataUrl = canvas.toDataURL('image/jpeg', 0.92);
+      stopCameraScan();
+      setPreviewDataUrl(dataUrl, 'camera_capture_' + new Date().toLocaleTimeString() + '.jpg');
+      showToast('Leaf photo captured! Select crop and click Analyze Leaf.');
+    };
+
+    function severityClass(sev) {
+      const s = String(sev || '').toLowerCase();
+      if (s === 'high' || s === 'severe') return 'severity-high';
+      if (s === 'medium' || s === 'moderate') return 'severity-medium';
+      return 'severity-low';
     }
-  });
-  if(resultsContent) ro.observe(resultsContent, { attributes:true, attributeFilter:['style'] });
 
-  // preview image fade-in
-  const img = document.getElementById('imagePreview');
-  if(img){ img.style.opacity=0; img.style.transition='opacity .45s ease'; img.addEventListener('load', ()=>{ requestAnimationFrame(()=> img.style.opacity=1); }); }
+    function severityColor(sev) {
+      const s = String(sev || '').toLowerCase();
+      if (s === 'high' || s === 'severe') return 'var(--terracotta)';
+      if (s === 'medium' || s === 'moderate') return 'var(--amber)';
+      return 'var(--leaf)';
+    }
 
-})();
+    function fillList(elId, items, emptyText) {
+      const ul = document.getElementById(elId);
+      ul.innerHTML = '';
+      const arr = Array.isArray(items) && items.length ? items : [emptyText];
+      arr.forEach((item) => {
+        const li = document.createElement('li');
+        li.textContent = item;
+        ul.appendChild(li);
+      });
+    }
 
+    function renderResults(result, crop, district) {
+      const rawConf = Number(result.confidence || 0);
+      const confPct = Math.round(rawConf <= 1 ? rawConf * 100 : rawConf);
 
+      document.getElementById('diseaseResult').textContent = result.disease || 'Unknown';
+      document.getElementById('treatmentResult').textContent = result.treatment || 'No treatment available.';
+
+      const sev = result.severity || 'Low';
+      const sevEl = document.getElementById('severityResult');
+      sevEl.textContent = sev + ' severity';
+      sevEl.className = 'severity-pill ' + severityClass(sev);
+
+      const affected = Number(result.affected_percentage || 0).toFixed(1);
+      document.getElementById('affectedPctBadge').textContent = `Affected leaf area: ${affected}%`;
+      document.getElementById('modelNameBadge').textContent = result.model_name ? `(${result.model_name})` : '';
+
+      fillList('symptomsList', result.symptoms, 'No visible symptoms reported.');
+      fillList('causesList', result.causes, 'No primary pathogen cause identified.');
+
+      const list = document.getElementById('recommendationsList');
+      list.innerHTML = '';
+      const recs = Array.isArray(result.recommendations) ? result.recommendations : [];
+      recs.forEach((rec) => {
+        const li = document.createElement('li');
+        li.innerHTML = '<svg class="icon-leaf" viewBox="0 0 24 24" aria-hidden="true"><path class="body" d="M12 21C12 21 4 16 4 9C4 5 7 2 12 2C17 2 20 5 20 9C20 16 12 21 12 21Z"/><path class="vein" d="M12 4 L12 19"/></svg><span></span>';
+        li.querySelector('span').textContent = rec;
+        list.appendChild(li);
+      });
+
+      const noteEl = document.getElementById('districtNote');
+      if (district) {
+        noteEl.style.display = 'block';
+        noteEl.textContent = `District Advisory (${district}): Keep monitoring ${crop} fields and consult your local Krishi Vigyan Kendra (KVK) before large-scale spraying.`;
+      } else {
+        noteEl.style.display = 'none';
+      }
+
+      document.getElementById('confidenceValue').textContent = confPct;
+      gaugeFill.style.stroke = severityColor(sev);
+      gaugeFill.style.strokeDashoffset = GAUGE_CIRC;
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          gaugeFill.style.strokeDashoffset = GAUGE_CIRC * (1 - confPct / 100);
+        });
+      });
+    }
+
+    window.analyzeImage = async function () {
+      const crop = cropSelect.value;
+      const district = document.getElementById('districtSelect').value;
+
+      if (!selectedBase64 || !crop) {
+        showToast(tr('disErrSelect', 'Please upload or capture a leaf photo and select a crop first.'), 'error');
+        return;
+      }
+
+      showScanError('');
+      analyzeBtn.disabled = true;
+      document.getElementById('resultsContent').style.display = 'none';
+      document.getElementById('resultsLoading').style.display = 'block';
+      document.getElementById('resultsLoading').scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+      try {
+        const result = await window.AgroAPI.detectDisease(selectedBase64, crop, district);
+        renderResults(result, crop, district);
+        document.getElementById('resultsLoading').style.display = 'none';
+        document.getElementById('resultsContent').style.display = 'block';
+        showToast(tr('disDoneToast', 'Leaf analysis complete!'));
+      } catch (err) {
+        document.getElementById('resultsLoading').style.display = 'none';
+        showScanError(err.message || 'Disease prediction failed.');
+        showToast(err.message || 'Disease prediction failed.', 'error');
+      } finally {
+        updateAnalyzeButton();
+      }
+    };
+
+    window.addEventListener('agro:langchange', () => {
+      const resVisible = document.getElementById('resultsContent').style.display === 'block';
+      if (resVisible && selectedBase64 && cropSelect.value) {
+        window.analyzeImage();
+      }
+    });
+
+    window.resetScan = function () {
+      stopCameraScan();
+      selectedBase64 = null;
+      imageInput.value = '';
+      imagePreview.style.display = 'none';
+      previewPlaceholder.style.display = 'block';
+      fileNameEl.textContent = '';
+      cropSelect.value = '';
+      document.getElementById('districtSelect').value = '';
+      showScanError('');
+      updateAnalyzeButton();
+      document.getElementById('resultsContent').style.display = 'none';
+      document.getElementById('resultsLoading').style.display = 'none';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+  })();
+</script>
+</body>
+</html>

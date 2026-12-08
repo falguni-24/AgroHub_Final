@@ -1,171 +1,199 @@
-from fastapi import FastAPI, HTTPException
-from fastapi.middleware.cors import CORSMiddleware
-import joblib
-import os
+(function () {
+  const API_BASE = window.AGRO_API_BASE || 'http://127.0.0.1:8000/api';
+  const TOKEN_KEY = 'agrohub_token';
+  const USER_KEY = 'agrohub_user';
 
-from database import Base, engine
-from disease import router as disease_router
-from schemes import router as schemes_router
-from schema import ProfitPredictionRequest, ProfitPredictionResponse
+  function getAuthToken() {
+    return localStorage.getItem(TOKEN_KEY);
+  }
 
-# =========================================================
-# FastAPI App
-# =========================================================
-app = FastAPI(title="Maharashtra Agriculture API")
+  function setAuthToken(token) {
+    if (token) localStorage.setItem(TOKEN_KEY, token);
+  }
 
-# =========================================================
-# Create Database Tables
-# =========================================================
-Base.metadata.create_all(bind=engine)
+  function clearAuthToken() {
+    localStorage.removeItem(TOKEN_KEY);
+    localStorage.removeItem(USER_KEY);
+  }
 
-# =========================================================
-# CORS Configuration
-# =========================================================
-app.add_middleware(
-    CORSMiddleware,
-    allow_origins=["*"],   # development साठी
-    allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
-)
+  function getStoredUser() {
+    try {
+      const raw = localStorage.getItem(USER_KEY);
+      return raw ? JSON.parse(raw) : null;
+    } catch {
+      return null;
+    }
+  }
 
-# =========================================================
-# Load Profit Prediction Model
-# =========================================================
-MODEL_PATH = "profit_model.pkl"
-model = None
+  function setStoredUser(user) {
+    if (user) localStorage.setItem(USER_KEY, JSON.stringify(user));
+  }
 
-if os.path.exists(MODEL_PATH):
-    try:
-        model = joblib.load(MODEL_PATH)
-        print("Profit model loaded successfully")
-    except Exception as e:
-        print(f"Error loading profit model: {e}")
-        model = None
-else:
-    print("profit_model.pkl not found - using fallback profit calculation")
+  async function getAuthHeader() {
+    const headers = { 'Content-Type': 'application/json' };
+    const token = getAuthToken();
+    if (token) {
+      headers['Authorization'] = `Bearer ${token}`;
+    }
+    return headers;
+  }
 
-# =========================================================
-# Include Routers
-# =========================================================
-app.include_router(disease_router, prefix="/api/disease", tags=["Disease"])
-app.include_router(schemes_router, prefix="/api/schemes", tags=["Schemes"])
-
-# =========================================================
-# Home Route
-# =========================================================
-@app.get("/")
-def home():
-    return {"message": "Agriculture ML API is running!"}
-
-# =========================================================
-# Fallback Profit Formula
-# =========================================================
-def calculate_fallback_profit(crop, district, rainfall, temperature, area, market_price):
-    """
-    Simple temporary profit estimation formula when ML model is not available.
-    """
-
-    crop_yield_map = {
-        "soybean": 12,
-        "cotton": 18,
-        "sugarcane": 350,
-        "onion": 120,
-        "tomato": 180,
-        "wheat": 22,
-        "rice": 28,
-        "grapes": 100,
-        "pomegranate": 80,
-        "tur": 10,
-        "chana": 14
+  async function apiRequest(endpoint, method = 'GET', body = null) {
+    let response;
+    try {
+      response = await fetch(`${API_BASE}${endpoint}`, {
+        method,
+        headers: await getAuthHeader(),
+        body: body !== null ? JSON.stringify(body) : null,
+      });
+    } catch (networkErr) {
+      throw new Error('Cannot connect to backend server at http://127.0.0.1:8000. Ensure the Python backend is running.');
     }
 
-    crop_cost_map = {
-        "soybean": 18000,
-        "cotton": 30000,
-        "sugarcane": 85000,
-        "onion": 55000,
-        "tomato": 65000,
-        "wheat": 22000,
-        "rice": 28000,
-        "grapes": 120000,
-        "pomegranate": 100000,
-        "tur": 20000,
-        "chana": 18000
+    const text = await response.text();
+    let data = {};
+    try {
+      data = text ? JSON.parse(text) : {};
+    } catch {
+      data = { detail: text || `HTTP ${response.status}` };
     }
 
-    crop_key = crop.strip().lower()
+    if (!response.ok) {
+      const detail = Array.isArray(data.detail)
+        ? data.detail.map((d) => d.msg || d.detail || JSON.stringify(d)).join(', ')
+        : (data.detail || data.message || `API Error (${response.status})`);
+      throw new Error(detail);
+    }
 
-    # base yield per hectare
-    base_yield = crop_yield_map.get(crop_key, 20)
+    return data;
+  }
 
-    # cost per hectare
-    base_cost = crop_cost_map.get(crop_key, 25000)
+  async function registerUser({ email, username, full_name, password, preferred_district }) {
+    const data = await apiRequest('/auth/register', 'POST', {
+      email,
+      username,
+      full_name,
+      password,
+      preferred_district: preferred_district || null,
+    });
+    if (data.access_token) setAuthToken(data.access_token);
+    if (data.user) setStoredUser(data.user);
+    return data;
+  }
 
-    # rainfall factor
-    rainfall_factor = 1.0
-    if rainfall < 500:
-        rainfall_factor = 0.75
-    elif rainfall < 700:
-        rainfall_factor = 0.9
-    elif rainfall <= 1200:
-        rainfall_factor = 1.05
-    else:
-        rainfall_factor = 0.95
+  async function loginUser(email, password) {
+    const data = await apiRequest('/auth/login', 'POST', { email, password });
+    if (data.access_token) setAuthToken(data.access_token);
+    if (data.user) setStoredUser(data.user);
+    return data;
+  }
 
-    # temperature factor
-    temp_factor = 1.0
-    if temperature < 18:
-        temp_factor = 0.85
-    elif temperature <= 32:
-        temp_factor = 1.05
-    else:
-        temp_factor = 0.9
+  async function logoutUser() {
+    try {
+      await apiRequest('/auth/logout', 'POST');
+    } catch {
+      // Clear local session even if server is unreachable
+    }
+    clearAuthToken();
+  }
 
-    # final yield estimate
-    expected_yield = base_yield * rainfall_factor * temp_factor * area
+  async function getCurrentUser() {
+    const token = getAuthToken();
+    if (!token) return null;
+    try {
+      const user = await apiRequest('/auth/me', 'GET');
+      setStoredUser(user);
+      return user;
+    } catch (err) {
+      if (err.message.toLowerCase().includes('token') || err.message.includes('401')) {
+        clearAuthToken();
+        return null;
+      }
+      return getStoredUser();
+    }
+  }
 
-    # gross revenue
-    revenue = expected_yield * market_price
+  function activeLanguage() {
+    if (window.AgroI18n && window.AgroI18n.getLang) return window.AgroI18n.getLang();
+    return localStorage.getItem('farmerAssistantLang') || 'en';
+  }
 
-    # total cost
-    total_cost = base_cost * area
+  async function detectDisease(imageBase64, crop, district, language) {
+    return apiRequest('/disease/detect-detailed', 'POST', {
+      image_base64: imageBase64,
+      crop: crop || null,
+      district: district || null,
+      language: language || activeLanguage(),
+    });
+  }
 
-    # final profit
-    profit = revenue - total_cost
+  async function predictProfit(crop, district, rainfall, temperature, area, marketPrice, language) {
+    return apiRequest('/predict', 'POST', {
+      crop,
+      district,
+      rainfall: Number(rainfall),
+      temperature: Number(temperature),
+      area: Number(area),
+      market_price: Number(marketPrice),
+      language: language || activeLanguage(),
+    });
+  }
 
-    return round(profit, 2)
+  async function recommendCrop(district, rainfall, temperature, area, marketPrice, language) {
+    return apiRequest('/crop_recommendation', 'POST', {
+      district,
+      rainfall: Number(rainfall),
+      temperature: Number(temperature),
+      area: Number(area),
+      market_price: Number(marketPrice),
+      language: language || activeLanguage(),
+    });
+  }
 
-# =========================================================
-# Profit Prediction Route
-# =========================================================
-@app.post("/api/predict", response_model=ProfitPredictionResponse)
-def predict_profit(data: ProfitPredictionRequest):
-    try:
-        # If model exists, use ML prediction
-        if model is not None:
-            prediction = model.predict([[
-                data.crop,
-                data.district,
-                data.rainfall,
-                data.temperature,
-                data.area,
-                data.market_price
-            ]])
+  async function getSoilHealth(district, language) {
+    const lang = encodeURIComponent(language || activeLanguage());
+    const dist = encodeURIComponent(district || 'Pune');
+    return apiRequest(`/soil/${dist}?language=${lang}`, 'GET');
+  }
 
-            return {"profit": float(prediction[0])}
+  async function askAgriBot(message, context = {}) {
+    return apiRequest('/chat', 'POST', {
+      message,
+      district: context.district || null,
+      crop: context.crop || null,
+      language: context.language || activeLanguage(),
+      session_id: context.session_id || null,
+    });
+  }
 
-        # Otherwise use fallback formula
-        fallback_profit = calculate_fallback_profit(
-            crop=data.crop,
-            district=data.district,
-            rainfall=data.rainfall,
-            temperature=data.temperature,
-            area=data.area,
-            market_price=data.market_price
-        )
+  const AgroAPI = {
+    API_BASE,
+    getAuthToken,
+    setAuthToken,
+    clearAuthToken,
+    getStoredUser,
+    getAuthHeader,
+    apiRequest,
+    registerUser,
+    loginUser,
+    logoutUser,
+    getCurrentUser,
+    detectDisease,
+    predictProfit,
+    recommendCrop,
+    getSoilHealth,
+    askAgriBot,
+  };
 
-        return {"profit": fallback_profit}
-
-    except Exception as e:
-        raise HTTPException(status_code=500, detail=f"Prediction failed: {str(e)}")
+  window.AgroAPI = AgroAPI;
+  window.API_BASE = API_BASE;
+  window.getAuthHeader = getAuthHeader;
+  window.getCurrentUser = getCurrentUser;
+  window.login = loginUser;
+  window.register = registerUser;
+  window.logout = logoutUser;
+  window.detectDisease = detectDisease;
+  window.predictProfit = predictProfit;
+  window.recommendCrop = recommendCrop;
+  window.askAgriBot = askAgriBot;
+})();
