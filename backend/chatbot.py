@@ -2,8 +2,8 @@ import os
 import logging
 from datetime import datetime
 from typing import Optional
+import csv
 import aiohttp
-import pandas as pd
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
 
@@ -184,7 +184,8 @@ def _load_crop_dataset():
     global _DF_CACHE
     if _DF_CACHE is None and os.path.exists(_CSV_PATH):
         try:
-            _DF_CACHE = pd.read_csv(_CSV_PATH, encoding="utf-8-sig")
+            with open(_CSV_PATH, encoding="utf-8-sig", newline="") as f:
+                _DF_CACHE = list(csv.DictReader(f))
         except Exception as e:
             logger.warning(f"Failed to load crop_data.csv for AgriBot: {e}")
     return _DF_CACHE
@@ -384,13 +385,15 @@ async def chat_with_agribot(
             stat_line = ""
             if df is not None:
                 csv_name = "Tur" if crop_key == "tur" else "Chana" if crop_key == "chana" else guide["english"]
-                sub = df[df["crop"].str.lower() == csv_name.lower()]
+                sub = [r for r in df if r["crop"].lower() == csv_name.lower()]
                 if district:
-                    sub_d = sub[sub["district"].str.lower() == district.lower()]
-                    if not sub_d.empty:
+                    sub_d = [r for r in sub if r["district"].lower() == district.lower()]
+                    if sub_d:
                         sub = sub_d
-                if not sub.empty:
-                    stat_line = f"Avg Rs {sub['market_price'].mean():,.0f}/qtl, est. profit Rs {sub['profit'].mean():,.0f}"
+                if sub:
+                    avg_p = sum(float(r["market_price"]) for r in sub) / len(sub)
+                    avg_prof = sum(float(r["profit"]) for r in sub) / len(sub)
+                    stat_line = f"Avg Rs {avg_p:,.0f}/qtl, est. profit Rs {avg_prof:,.0f}"
             if lang == "mr":
                 reply_parts.append(f"**{guide['english']} बाजारभाव व नफा:** सामान्य दर {guide['avg_price']}." + (f" ({stat_line})" if stat_line else ""))
             elif lang == "hi":
@@ -437,10 +440,16 @@ async def chat_with_agribot(
         df = _load_crop_dataset()
         top_str = ""
         if df is not None and district:
-            sub = df[df["district"].str.lower() == district.lower()]
-            if not sub.empty:
-                top_crops = sub.groupby("crop")["profit"].mean().sort_values(ascending=False).head(3)
-                top_str = ", ".join(f"{c} (Rs {v:,.0f})" for c, v in top_crops.items())
+            sub = [r for r in df if r["district"].lower() == district.lower()]
+            if sub:
+                totals = {}
+                counts = {}
+                for r in sub:
+                    c = r["crop"]
+                    totals[c] = totals.get(c, 0.0) + float(r["profit"])
+                    counts[c] = counts.get(c, 0) + 1
+                avgs = sorted(((c, totals[c] / counts[c]) for c in totals), key=lambda x: x[1], reverse=True)[:3]
+                top_str = ", ".join(f"{c} (Rs {v:,.0f})" for c, v in avgs)
         if lang == "mr":
             if top_str:
                 reply_parts.append(f"**{district} साठी फायदेशीर पिके:** {top_str}.")

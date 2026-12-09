@@ -6,8 +6,8 @@ from typing import Optional
 
 from fastapi import FastAPI, HTTPException, Depends
 from fastapi.middleware.cors import CORSMiddleware
+import csv
 import joblib
-import pandas as pd
 from sklearn.ensemble import RandomForestClassifier, RandomForestRegressor
 from sklearn.preprocessing import LabelEncoder
 from sqlalchemy import text
@@ -123,22 +123,25 @@ CROP_DISPLAY_NAMES = {
 
 def _train_and_save_models():
     """Train RandomForest crop & profit models from crop_data.csv so pickle versions always match."""
-    df = pd.read_csv(CSV_PATH, encoding="utf-8-sig")
+    with open(CSV_PATH, encoding="utf-8-sig", newline="") as f:
+        rows = list(csv.DictReader(f))
 
     d_enc = LabelEncoder()
     c_enc = LabelEncoder()
-    df["district_enc"] = d_enc.fit_transform(df["district"].astype(str))
-    df["crop_enc"] = c_enc.fit_transform(df["crop"].astype(str))
+    districts = [str(r["district"]) for r in rows]
+    crops = [str(r["crop"]) for r in rows]
+    d_vals = d_enc.fit_transform(districts)
+    c_vals = c_enc.fit_transform(crops)
 
-    X_crop = df[["district_enc", "rainfall", "temperature", "area", "market_price"]]
-    y_crop = df["crop_enc"]
+    X_crop = [[int(d_vals[i]), float(r["rainfall"]), float(r["temperature"]), float(r["area"]), float(r["market_price"])] for i, r in enumerate(rows)]
+    y_crop = c_vals
     c_model = RandomForestClassifier(n_estimators=150, random_state=42)
-    c_model.fit(X_crop.values, y_crop.values)
+    c_model.fit(X_crop, y_crop)
 
-    X_profit = df[["crop_enc", "district_enc", "rainfall", "temperature", "area", "market_price"]]
-    y_profit = df["profit"]
+    X_profit = [[int(c_vals[i]), int(d_vals[i]), float(r["rainfall"]), float(r["temperature"]), float(r["area"]), float(r["market_price"])] for i, r in enumerate(rows)]
+    y_profit = [float(r["profit"]) for r in rows]
     p_model = RandomForestRegressor(n_estimators=120, random_state=42)
-    p_model.fit(X_profit.values, y_profit.values)
+    p_model.fit(X_profit, y_profit)
 
     joblib.dump(c_model, CROP_MODEL_PATH)
     joblib.dump(c_enc, CROP_ENCODER_PATH)

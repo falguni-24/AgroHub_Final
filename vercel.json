@@ -1,0 +1,9 @@
+{
+  "version": 2,
+  "rewrites": [
+    { "source": "/api/(.*)", "destination": "/backend/app.py" },
+    { "source": "/health", "destination": "/backend/app.py" },
+    { "source": "/docs", "destination": "/backend/app.py" },
+    { "source": "/openapi.json", "destination": "/backend/app.py" }
+  ]
+}

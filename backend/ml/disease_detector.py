@@ -6,17 +6,16 @@ from typing import Optional
 logger = logging.getLogger(__name__)
 
 try:
-    import cv2
     import numpy as np
-    from PIL import Image
+    from PIL import Image, ImageFilter
     from sklearn.ensemble import RandomForestClassifier
 
     _IMAGE_LIBS_AVAILABLE = True
 except Exception as e:
     logger.warning(f"Image/ML libraries not available: {e}")
-    cv2 = None
     np = None
     Image = None
+    ImageFilter = None
     RandomForestClassifier = None
     _IMAGE_LIBS_AVAILABLE = False
 
@@ -511,7 +510,7 @@ if _IMAGE_LIBS_AVAILABLE:
         def __init__(self):
             self.classifier = _build_leaf_classifier()
 
-        def preprocess_image(self, image_base64: str) -> np.ndarray:
+        def preprocess_image(self, image_base64: str) -> Image.Image:
             if not image_base64 or not isinstance(image_base64, str):
                 raise ValueError("Image data is empty. Please upload or capture a leaf photo.")
 
@@ -539,30 +538,30 @@ if _IMAGE_LIBS_AVAILABLE:
             if pil_img.width < 16 or pil_img.height < 16:
                 raise ValueError("Image resolution is too small. Please upload a clearer leaf photo.")
 
-            img_bgr = cv2.cvtColor(np.array(pil_img), cv2.COLOR_RGB2BGR)
-            resized = cv2.resize(img_bgr, (256, 256), interpolation=cv2.INTER_AREA)
-
-            if float(np.std(resized)) < 4.5:
+            resized = pil_img.resize((256, 256), Image.Resampling.BILINEAR)
+            if float(np.std(np.asarray(resized))) < 4.5:
                 raise ValueError("Image appears blank or uniform with no visible leaf texture.")
 
             return resized
 
-        def extract_features(self, image_bgr: np.ndarray) -> dict:
-            hsv = cv2.cvtColor(image_bgr, cv2.COLOR_BGR2HSV)
-            gray = cv2.cvtColor(image_bgr, cv2.COLOR_BGR2GRAY)
-            total = float(hsv.shape[0] * hsv.shape[1])
+        def extract_features(self, pil_img: Image.Image) -> dict:
+            # PIL HSV: H in 0..255 (scaled from 0..360), S in 0..255, V in 0..255
+            hsv = np.asarray(pil_img.convert("HSV"), dtype=np.uint8)
+            h = hsv[:, :, 0]
+            s = hsv[:, :, 1]
+            v = hsv[:, :, 2]
+            total = float(h.size)
 
-            green_mask = cv2.inRange(hsv, np.array([35, 35, 35]), np.array([88, 255, 255]))
-            yellow_mask = cv2.inRange(hsv, np.array([18, 50, 70]), np.array([34, 255, 255]))
-            rust_mask = cv2.inRange(hsv, np.array([4, 90, 60]), np.array([17, 255, 255]))
-            brown_mask = cv2.inRange(hsv, np.array([8, 40, 25]), np.array([25, 220, 150]))
-            white_mask = cv2.inRange(hsv, np.array([0, 0, 185]), np.array([180, 48, 255]))
-            dark_mask = cv2.inRange(hsv, np.array([0, 0, 10]), np.array([180, 255, 58]))
+            # Convert OpenCV H (0..180) thresholds to PIL H (0..255) by * (255/180)
+            green_mask = (h >= 50) & (h <= 125) & (s >= 35) & (v >= 35)
+            yellow_mask = (h >= 25) & (h <= 48) & (s >= 50) & (v >= 70)
+            rust_mask = (h >= 6) & (h <= 24) & (s >= 90) & (v >= 60)
+            brown_mask = (h >= 11) & (h <= 35) & (s >= 40) & (v >= 25) & (v <= 150)
+            white_mask = (s <= 48) & (v >= 185)
+            dark_mask = (v >= 10) & (v <= 58)
 
-            edges = cv2.Canny(gray, 60, 160)
-            lesion_mask = cv2.bitwise_or(brown_mask, dark_mask)
-            contours, _ = cv2.findContours(lesion_mask, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
-            spot_count = sum(1 for c in contours if 12 <= cv2.contourArea(c) <= 4500)
+            edges = np.asarray(pil_img.convert("L").filter(ImageFilter.FIND_EDGES))
+            lesion_ratio = float(np.count_nonzero(brown_mask | dark_mask)) / total
 
             return {
                 "green": np.count_nonzero(green_mask) / total,
@@ -571,8 +570,8 @@ if _IMAGE_LIBS_AVAILABLE:
                 "rust": np.count_nonzero(rust_mask) / total,
                 "white": np.count_nonzero(white_mask) / total,
                 "dark": np.count_nonzero(dark_mask) / total,
-                "edge_density": np.count_nonzero(edges) / total,
-                "spot_ratio": min(spot_count / 60.0, 1.0),
+                "edge_density": np.count_nonzero(edges > 45) / total,
+                "spot_ratio": min(lesion_ratio * 2.2, 1.0),
             }
 
         def predict(
