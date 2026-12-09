@@ -2,7 +2,11 @@
   const TOKEN_KEY = 'agrohub_token';
   const USER_KEY = 'agrohub_user';
   const API_HOST = window.location.hostname || '127.0.0.1';
-  const DEFAULT_API = window.location.port === '5500' ? `http://${API_HOST}:8000/api` : `${window.location.origin}/api`;
+  const DEFAULT_API = window.location.port === '5500'
+    ? `http://${API_HOST}:8000/api`
+    : (API_HOST.endsWith('.vercel.app') && API_HOST !== 'agrohub2-backend.vercel.app')
+      ? 'https://agrohub2-backend.vercel.app/api'
+      : `${window.location.origin}/api`;
   const API_BASE = window.AGRO_API_BASE || DEFAULT_API;
 
   let isRegisterMode = false;

@@ -1,9 +1,21 @@
 import os
+import shutil
 from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker, declarative_base
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-DB_PATH = os.path.join(BASE_DIR, "agriculture.db")
+SRC_DB_PATH = os.path.join(BASE_DIR, "agriculture.db")
+
+if os.environ.get("VERCEL") or not os.access(BASE_DIR, os.W_OK):
+    DB_PATH = "/tmp/agriculture.db"
+    if os.path.exists(SRC_DB_PATH) and not os.path.exists(DB_PATH):
+        try:
+            shutil.copy2(SRC_DB_PATH, DB_PATH)
+        except Exception:
+            pass
+else:
+    DB_PATH = SRC_DB_PATH
+
 DATABASE_URL = f"sqlite:///{DB_PATH}"
 
 engine = create_engine(
