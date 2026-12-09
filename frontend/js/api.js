@@ -1,5 +1,6 @@
 (function () {
-  const API_BASE = window.AGRO_API_BASE || 'http://127.0.0.1:8000/api';
+  const API_HOST = window.location.hostname || '127.0.0.1';
+  const API_BASE = window.AGRO_API_BASE || `http://${API_HOST}:8000/api`;
   const TOKEN_KEY = 'agrohub_token';
   const USER_KEY = 'agrohub_user';
 
