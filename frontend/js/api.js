@@ -1,6 +1,6 @@
 (function () {
   const API_HOST = window.location.hostname || '127.0.0.1';
-  const DEFAULT_API = window.location.port === '5500'
+  const DEFAULT_API = (window.location.port === '5500' || window.location.port === '5501')
     ? `http://${API_HOST}:8000/api`
     : (API_HOST.endsWith('.vercel.app') && API_HOST !== 'agrohub2-backend.vercel.app')
       ? 'https://agrohub2-backend.vercel.app/api'

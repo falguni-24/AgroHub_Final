@@ -49,15 +49,16 @@
   }
   .nav-inner{
     display:flex; align-items:center; justify-content:space-between;
-    height:78px; gap:12px; flex-wrap:wrap;
+    min-height:72px; height:auto; padding:10px 0; gap:10px;
   }
+  .navbar .container{ max-width:1320px; }
   .logo{
-    display:flex; align-items:center; gap:12px; text-decoration:none;
-    font-family:'Fraunces', serif; font-weight:700; font-size:1.4rem;
-    color:var(--forest);
+    display:flex; align-items:center; gap:10px; text-decoration:none;
+    font-family:'Fraunces', serif; font-weight:700; font-size:1.3rem;
+    color:var(--forest); white-space:nowrap;
   }
   .nav-links a{
-    margin:0 16px; text-decoration:none; color:var(--ink); font-weight:600;
+    margin:0; padding:7px 11px; font-size:0.88rem; text-decoration:none; color:var(--ink); font-weight:600;
     transition:all 0.3s;
   }
   .nav-links a:hover, .nav-links a.active{ color:var(--leaf); }
@@ -206,7 +207,7 @@
         <option value="hi">🇮🇳 हिंदी</option>
       </select>
       <div id="userArea">
-        <button onclick="openLoginModal()" class="btn btn-primary" data-i18n="btnLogin">👤 Login</button>
+        <button type="button" onclick="openRegisterModal()" class="btn btn-primary" data-i18n="btnRegisterLogin">📝 Register / Login</button>
       </div>
     </div>
   </div>
@@ -353,7 +354,7 @@
 </div>
 
 <footer data-i18n="footerText">
-  © 2026 Agro-Hub Maharashtra Agriculture — Supporting Farmers with Real-time Data & Intelligence
+  © 2026 Falguni Jamadar
 </footer>
 
 <script src="js/i18n.js"></script>
