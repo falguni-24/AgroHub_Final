@@ -1,0 +1,9 @@
+.venv/
+.venv314/
+__pycache__/
+**/__pycache__/
+*.pyc
+*.pyo
+.git/
+.vscode/
+backend/ml/.env

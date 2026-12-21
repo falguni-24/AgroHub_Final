@@ -64,8 +64,9 @@ app.add_middleware(
 # =========================================================
 # ML Models (Load or Train Compatible Python 3.14 Models)
 # =========================================================
+IS_READONLY = bool(os.environ.get("VERCEL")) or not os.access(BASE_DIR, os.W_OK)
 MODELS_DIR = os.path.join(BASE_DIR, "models")
-os.makedirs(MODELS_DIR, exist_ok=True)
+WRITABLE_MODELS_DIR = "/tmp/agro_models" if IS_READONLY else MODELS_DIR
 CSV_PATH = os.path.join(BASE_DIR, "training", "crop_data.csv")
 
 CROP_MODEL_PATH = os.path.join(MODELS_DIR, "crop_model.pkl")
@@ -143,12 +144,20 @@ def _train_and_save_models():
     p_model = RandomForestRegressor(n_estimators=120, random_state=42)
     p_model.fit(X_profit, y_profit)
 
-    joblib.dump(c_model, CROP_MODEL_PATH)
-    joblib.dump(c_enc, CROP_ENCODER_PATH)
-    joblib.dump(d_enc, DISTRICT_ENCODER_PATH)
-    joblib.dump(p_model, PROFIT_MODEL_PATH)
-    joblib.dump(c_enc, PROFIT_CROP_ENCODER_PATH)
-    joblib.dump(d_enc, PROFIT_DISTRICT_ENCODER_PATH)
+    save_targets = (
+        (c_model, os.path.join(WRITABLE_MODELS_DIR, "crop_model.pkl")),
+        (c_enc, os.path.join(WRITABLE_MODELS_DIR, "crop_encoder.pkl")),
+        (d_enc, os.path.join(WRITABLE_MODELS_DIR, "district_encoder.pkl")),
+        (p_model, os.path.join(WRITABLE_MODELS_DIR, "profit_model.pkl") if IS_READONLY else PROFIT_MODEL_PATH),
+        (c_enc, os.path.join(WRITABLE_MODELS_DIR, "profit_crop_encoder.pkl")),
+        (d_enc, os.path.join(WRITABLE_MODELS_DIR, "profit_district_encoder.pkl")),
+    )
+    try:
+        os.makedirs(WRITABLE_MODELS_DIR, exist_ok=True)
+        for obj, out_path in save_targets:
+            joblib.dump(obj, out_path)
+    except Exception as dump_err:
+        logger.warning(f"Skipping model pickle persistence ({dump_err}); keeping trained models in memory.")
 
     return c_model, c_enc, d_enc, p_model, c_enc, d_enc
 
@@ -156,28 +165,35 @@ def _train_and_save_models():
 def _load_models():
     global crop_model, crop_encoder, district_encoder
     global profit_model, profit_crop_encoder, profit_district_encoder
-    try:
-        if all(
-            os.path.exists(p)
-            for p in [
-                CROP_MODEL_PATH,
-                CROP_ENCODER_PATH,
-                DISTRICT_ENCODER_PATH,
-                PROFIT_MODEL_PATH,
-                PROFIT_CROP_ENCODER_PATH,
-                PROFIT_DISTRICT_ENCODER_PATH,
-            ]
-        ):
-            crop_model = joblib.load(CROP_MODEL_PATH)
-            crop_encoder = joblib.load(CROP_ENCODER_PATH)
-            district_encoder = joblib.load(DISTRICT_ENCODER_PATH)
-            profit_model = joblib.load(PROFIT_MODEL_PATH)
-            profit_crop_encoder = joblib.load(PROFIT_CROP_ENCODER_PATH)
-            profit_district_encoder = joblib.load(PROFIT_DISTRICT_ENCODER_PATH)
-            logger.info("ML crop & profit models loaded successfully.")
-            return
-    except Exception as e:
-        logger.warning(f"Existing model pickle load failed ({e}); retraining from CSV...")
+    tmp_paths = [
+        os.path.join(WRITABLE_MODELS_DIR, "crop_model.pkl"),
+        os.path.join(WRITABLE_MODELS_DIR, "crop_encoder.pkl"),
+        os.path.join(WRITABLE_MODELS_DIR, "district_encoder.pkl"),
+        os.path.join(WRITABLE_MODELS_DIR, "profit_model.pkl") if IS_READONLY else PROFIT_MODEL_PATH,
+        os.path.join(WRITABLE_MODELS_DIR, "profit_crop_encoder.pkl"),
+        os.path.join(WRITABLE_MODELS_DIR, "profit_district_encoder.pkl"),
+    ]
+    bundled_paths = [
+        CROP_MODEL_PATH,
+        CROP_ENCODER_PATH,
+        DISTRICT_ENCODER_PATH,
+        PROFIT_MODEL_PATH,
+        PROFIT_CROP_ENCODER_PATH,
+        PROFIT_DISTRICT_ENCODER_PATH,
+    ]
+    for paths in (tmp_paths, bundled_paths):
+        try:
+            if all(os.path.exists(p) for p in paths):
+                crop_model = joblib.load(paths[0])
+                crop_encoder = joblib.load(paths[1])
+                district_encoder = joblib.load(paths[2])
+                profit_model = joblib.load(paths[3])
+                profit_crop_encoder = joblib.load(paths[4])
+                profit_district_encoder = joblib.load(paths[5])
+                logger.info("ML crop & profit models loaded successfully.")
+                return
+        except Exception as e:
+            logger.warning(f"Existing model pickle load failed ({e}); retraining from CSV...")
 
     if os.path.exists(CSV_PATH):
         (
